@@ -2,6 +2,12 @@
 
 > 长期项目。**唯一事实来源 = `数据终稿-v2/` 六份 CSV**；本文与 `docs/` 只是说明与结论，不改数据。
 
+**本仓库是什么**：一套「可换核心板 + 外设底板」硬件方案的**设计数据包**（PinMap / BOM / 网表 / BTB 针脚定义）
+与配套的核对文档，全部经过「四道门」自动校验（结果全 0，命令见第三节）。
+
+**本仓库不是什么**：不含原理图 / 已定稿 PCB（`.eprj3` 生成路线还在 `docs/03` 里待定），**没有打样**；
+请当设计参考看，不要直接投板。
+
 ## 一、这是什么
 
 「可换核心板 + 外设底板」两板架构，目标：换主控/换屏/换摄像头/加插槽时只动一块。
@@ -30,8 +36,9 @@
 **四道校验门全部为 0**（可复现命令）：
 
 ```bash
-cd ~/核心板/数据终稿-v2
-python3 ~/.hermes/skills/hardware/pcb-design-data-package/scripts/validate_design_package.py \
+cd 数据终稿-v2
+# 校验器来自 hermes_skills 仓库的 pcb-design-data-package 技能
+python3 <hermes_skills>/pcb-design-data-package/scripts/validate_design_package.py \
   --core-bom 核心板-BOM-终稿-v2.csv --core-net 核心板-网表-终稿-v2.csv \
   --carrier-bom 底板-BOM-终稿-v2.csv --carrier-net 底板-网表-终稿-v2.csv \
   --external ANT1 ANT2
@@ -62,11 +69,13 @@ python3 ~/.hermes/skills/hardware/pcb-design-data-package/scripts/validate_desig
 - 本目录用 git 跟踪（`git log` 即变更史）。
 - 关键外部资料副本放在 `docs/参考/`（P4 手册文本等），避免链接失效。
 
-## 六、外部依赖（已在本机备好）
+## 六、外部依赖（作者本机路径，仅作参考）
 
 | 东西 | 位置 |
 |---|---|
-| 嘉立创 EDA 专业版 CLI（4.1.140，headless 可用） | `~/lceda/app/lceda-pro/lceda-pro`（软链 `~/.local/bin/lceda-pro`） |
-| 上面那套的踩坑记录 | `~/lceda/README-本机跑通记录.md`、技能 `lceda-cli` |
-| 设计数据包四道门校验器 | 技能 `pcb-design-data-package/scripts/validate_design_package.py` |
-| ESP32-P4 官方手册（中文，95 页文本） | 见 `docs/01-核对报告.md` 里记录的下载地址 |
+| 嘉立创 EDA 专业版 CLI（4.1.140，headless 可用） | 技能 `lceda-cli`（安装与踩坑都在里面） |
+| 踩坑记录 | 技能 `lceda-cli` |
+| 设计数据包四道门校验器 | 技能 `pcb-design-data-package` 的 `scripts/validate_design_package.py` |
+| ESP32-P4 官方手册（中文，95 页文本） | 见 `docs/01-核对报告.md` 里的下载地址；节选文本在 `docs/参考/` |
+
+相关技能仓库：[hermes_skills](https://github.com/congxinjie/hermes_skills)（`pcb-design-data-package`、`lceda-cli`、`pcb-keypad-reverse-engineering`）
