@@ -1,0 +1,29 @@
+{
+ "name": "0402N100C500CT",
+ "fpName": "",
+ "symUuid": "16811e2269bb4510b3b018714ec24b0d",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "±0.25pF 10pF 50V",
+  "Supplier Part": "C387966",
+  "Manufacturer": "Walsin(华新科)",
+  "Manufacturer Part": "0402N100C500CT",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0402N100C500CT/362227.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "16811e2269bb4510b3b018714ec24b0d",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "10pF",
+  "Voltage Rating": "50V",
+  "Temperature Coefficient": "NP0",
+  "Name": "={Value}"
+ },
+ "description": "容值:10pF;额定电压:50V;温度系数:NP0;"
+}

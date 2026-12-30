@@ -1,0 +1,30 @@
+{
+ "name": "CGJ2B2X7R1E473K050BA",
+ "fpName": "",
+ "symUuid": "cedbb68f235c4392ae2a83988f951823",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "47nF ±10% 25V",
+  "Supplier Part": "C3849093",
+  "Manufacturer": "TDK",
+  "Manufacturer Part": "CGJ2B2X7R1E473K050BA",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/231023/files-19dba70df95f1e579ee79f9957c4f5cc.pdf",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "cedbb68f235c4392ae2a83988f951823",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "47nF",
+  "Tolerance": "±10%",
+  "Voltage Rated": "25V",
+  "Temperature Coefficient": "X7R",
+  "Name": "={Value}"
+ },
+ "description": "容值:47nF;精度:±10%;额定电压:25V;材质(温度系数):X7R;"
+}

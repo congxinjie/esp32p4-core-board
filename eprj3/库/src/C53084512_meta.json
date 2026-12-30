@@ -1,0 +1,30 @@
+{
+ "name": "CC0402X7R50V102KN",
+ "fpName": "",
+ "symUuid": "88e559d8e5a6414698d2733acce07b28",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "1nF ±10% 50V",
+  "Supplier Part": "C53084512",
+  "Manufacturer": "TORCH(火炬)",
+  "Manufacturer Part": "CC0402X7R50V102KN",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CC0402X7R50V102KN/56048977.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "88e559d8e5a6414698d2733acce07b28",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "1nF",
+  "Tolerance": "±10%",
+  "Voltage Rating": "50V",
+  "Temperature Coefficient": "X7R",
+  "Name": "={Value}"
+ },
+ "description": "容值:1nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;"
+}

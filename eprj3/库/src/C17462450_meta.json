@@ -1,0 +1,32 @@
+{
+ "name": "DFP 252012BF-1R0M",
+ "fpName": "",
+ "symUuid": "b2808de2eb0f4eba8be5265debbdb39d",
+ "fpUuid": "07e7561a5d8f4ef384ea0387c135bc95",
+ "otherProperty": {
+  "LCSC Part Name": "1uH ±20% 3.9A",
+  "Supplier Part": "C17462450",
+  "Manufacturer": "TAI-TECH(台庆)",
+  "Manufacturer Part": "DFP 252012BF-1R0M",
+  "Supplier Footprint": "1008",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/231023/C17263436-b920a62e9b18138ad433203984787d0d.pdf",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "b2808de2eb0f4eba8be5265debbdb39d",
+  "Designator": "L?",
+  "Footprint": "07e7561a5d8f4ef384ea0387c135bc95",
+  "3D Model": "a194a5a2b4394beba9635151944e35ab",
+  "3D Model Title": "IND-SMD_L2.5-W2.0_MHCD252012B-2R2M-A8L",
+  "3D Model Transform": "98.425,78.74,0,0,0,0,0,0,0",
+  "Value": "1uH",
+  "Tolerance": "±20%",
+  "Current Rating": "3.5A",
+  "Current - Saturation(Isat)": "3.9A",
+  "DC Resistance(DCR)": "57mΩ",
+  "Ratings": "-",
+  "Name": "={Value}"
+ },
+ "description": "电感值:1uH;精度:±20%;额定电流:3.5A;饱和电流(Isat):3.9A;"
+}

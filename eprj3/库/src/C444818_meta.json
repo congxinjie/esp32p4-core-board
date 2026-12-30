@@ -1,0 +1,31 @@
+{
+ "name": "TPSD227K010R0040",
+ "fpName": "",
+ "symUuid": "75ba284110f24280901c2c8d60c4135e",
+ "fpUuid": "53a71057afe44520ade6d7fa18f05359",
+ "otherProperty": {
+  "LCSC Part Name": "220uF ±10% 10V",
+  "Supplier Part": "C444818",
+  "Manufacturer": "Kyocera AVX",
+  "Manufacturer Part": "TPSD227K010R0040",
+  "Supplier Footprint": "CASE-D-7343",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "75ba284110f24280901c2c8d60c4135e",
+  "Designator": "C?",
+  "Footprint": "53a71057afe44520ade6d7fa18f05359",
+  "3D Model": "3c487ab1d88c4f2e8a2894c6a865e5a7",
+  "3D Model Title": "CASE-D_L7.3-W4.3-H2.9",
+  "3D Model Transform": "287.402,169.291,0,180,0,0,0,0,0",
+  "Value": "220uF",
+  "Tolerance": "±10%",
+  "Voltage Rating": "10V",
+  "Equivalent Series Resistance(ESR)": "40mΩ@100kHz",
+  "Operating Temperature": "-55℃~+125℃",
+  "Name": "={Value}"
+ },
+ "description": "容值:220uF;精度:±10%;额定电压:10V;等效串联电阻(ESR):40mΩ@100kHz;"
+}
