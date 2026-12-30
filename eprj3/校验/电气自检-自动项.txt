@@ -1,0 +1,31 @@
+✅  U1-78 (FB_DCDC) → DCDC_FB（不得接 GND）
+✅  U1-79 (EN_DCDC) → DCDC_EN（不得接 GND）
+⚠️  U1-78 → R15 → DCDC_FB 网络：内部 DCDC 反馈串电阻，须确认 R15 = 0Ω 或按手册取值
+✅  核心板 3V3 去耦电容 13 颗，3V3 节点 45 个
+⚠️  底板 3V3 去耦电容 4 颗（TPS63020 输出建议 22µF×2 起）
+⚠️  底板 VBAT 电容 6 颗（Air780E 突发 2A，须按手册核对大容量+储能）
+✅  U1-66 strapping → BOOT_GPIO35
+✅  U1-68 strapping → BOOT_GPIO36
+✅  U1-103 (CHIP_PU) → CHIP_PU
+✅  40MHz 晶振网络 XTAL_40M_P 存在（负载电容值须人工对 CL）
+✅  40MHz 晶振网络 XTAL_40M_N 存在（负载电容值须人工对 CL）
+✅  32.768k 晶振网络 XTAL_32K_P 存在（负载电容值须人工对 CL）
+✅  32.768k 晶振网络 XTAL_32K_N 存在（负载电容值须人工对 CL）
+⚠️  TP4056 BAT 脚 → VBAT；**无 Power-Path**：充电时系统负载与电池共用节点
+⚠️  DW01A GND(6) → BAT_NEG；须确认「系统 GND 是否等于 8205 低侧输出 P-」，否则保护不动作
+⚠️  DW01A CS(2) → DW01_CS（标准接法经 1kΩ 到 P-）
+✅  DW01A 脚1 → DW01_OD
+✅  DW01A 脚3 → DW01_OC
+✅  8205A 脚4 → DW01_OD（须按 datasheet 核 S/D/G 映射）
+✅  8205A 脚5 → DW01_OC（须按 datasheet 核 S/D/G 映射）
+✅  USBLC6-2SC6 挂 USB_FS_N/P + VBUS_5V
+✅  SRV05-4 挂 SIM_DATA/CLK/RST/VDD
+⚠️  MIPI 差分网络 14 条，**未见专用 ESD**（屏/摄像头座建议就近 0.3pF 级 ESD）
+⚠️  4G_VBUS = R26 串自 VBAT → 须按 Air780E 手册确认 VBUS 脚用途
+⚠️  TPS22918 仅连 1/2/3/6 脚，缺 BIAS/CT → 核对封装引脚
+✅  单节点网络 21 个，全部以 NC_ 命名（ERC 里仍需打 No-Connect 标记）
+✅  GND 节点：核心板 110 / 底板 137
+❌  BOM 缺 LCSC 料号（Cxxxx）的器件：163 / 163
+⚠️  0.4mm DF40C BTB + QFN104 + VSON：首次验证板建议拆小板，别一次投整板
+
+汇总：✅ 通过 18 项 / ⚠️ 待人工核 10 项 / ❌ 有问题 1 项

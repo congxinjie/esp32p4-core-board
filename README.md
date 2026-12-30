@@ -57,6 +57,7 @@ python3 <hermes_skills>/pcb-design-data-package/scripts/validate_design_package.
 其它已完成的核对见 `docs/01-核对报告.md`（含对照 ESP32-P4 官方手册的 105 脚逐脚比对）。
 仍待处理 / 待确认的见 `docs/02-待决与风险清单.md`。
 生成 `.eprj3` 的路线取舍见 `docs/03-决策-离线A与B.md`。
+**投板前的电气自检清单见 `docs/05-电气自检清单.md`**（`python3 tools/audit_elec.py 数据终稿-v2` 可跑其中的 27 项自动检查：当前 ✅18 / ⚠️10 / ❌1）。
 
 ## 三·补、已生成的 `.eprj3` 与网表回归（2026-12-30，走 B 路线离线源文本）
 
