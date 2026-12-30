@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""数据终稿-v3.3 CSV → EasyEDA Pro 原理图（.esch2），**内嵌立创官方符号 + 封装**。
+
+与上一代 tools/gen_esch2.py 的区别：
+  * 旧：每个位号画一个矩形“方块符号”，脚号取自网表 → 只能验证网络连通；
+  * 新：按 `LCSC-位号映射.csv` 把 `eprj3/库/src/<C号>_sym.esch2`（SYMBOL 文档）与
+        `<C号>_fp.efp2`（FOOTPRINT 文档）**整份内嵌**进原理图文件，COMPONENT 的
+        Symbol / Device / Footprint 属性分别指向它们；脚号用 `映射后-*-网表.csv`
+        （脚标识已按 `引脚映射表.csv` 展开成真实库脚号）。
+  * 没有立创料号的件（测试点 / 外购天线 / NC 焊盘）仍用方块符号兜底。
+
+用法：
+    python3 tools/gen_eprj3.py --board 核心板|底板 [--out <目录>]
+产物：<临时目录>/P1.esch2（随后由 tools/deploy_project.py 落进新工程）
+"""
+import argparse
+import collections
+import csv
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = ROOT / "数据终稿-v3.3"
+SRC = ROOT / "eprj3" / "库" / "src"
+TEMPLATE_PROJ = Path.home() / "文档/LCEDA-Pro/projects/esp32p4-v2"
+DRAWING_SYMBOL_UUID = "b1bd943559eb0f68"     # 图纸符号（Draeing-Symbol_A4）
+DRAWING_PART_ID = "pid8a0e77bacb214e"
+
+ESC = json.dumps
+
+
+def h(s, n=16):
+    return hashlib.md5(s.encode("utf-8")).hexdigest()[:n]
+
+
+def rec(typ, ticket, rid, body):
+    return '{"type":"%s","ticket":%d,"id":"%s"}||%s|' % (
+        typ, ticket, rid, ESC(body, ensure_ascii=False, separators=(",", ":")))
+
+
+# ------------------------------------------------------------------ 文档切分
+def split_docs(lines):
+    out, cur = [], None
+    for l in lines:
+        if not l.strip():
+            continue
+        hh, rest = l.split("||", 1)
+        head = json.loads(hh)
+        if head.get("type") == "DOCHEAD":
+            body = json.loads(rest.rstrip("|")) if rest.strip().startswith("{") else {}
+            cur = {"docType": body.get("docType"), "uuid": body.get("uuid"), "head": l, "lines": []}
+            out.append(cur)
+        elif cur is not None:
+            cur["lines"].append(l)
+    return out
+
+
+# ------------------------------------------------------------------ id 改名
+def prefix_ids(lines, prefix):
+    """把一份库文档里的 id / parentId / partId / lineGroup… 统一加前缀，避免多份内嵌文档撞 id。"""
+    parsed = []
+    ids = set()
+    for l in lines:
+        hh, rest = l.split("||", 1)
+        head = json.loads(hh)
+        raw = rest.rsplit("|", 1)[0]
+        body = None
+        if raw.strip().startswith("{"):
+            try:
+                body = json.loads(raw)
+            except Exception:
+                body = None
+        if head.get("id"):
+            ids.add(head["id"])
+        parsed.append((head, body, rest))
+
+    def pfx(v):
+        return prefix + v if isinstance(v, str) and v in ids else v
+
+    out = []
+    for head, body, rest in parsed:
+        if head.get("id"):
+            head["id"] = pfx(head["id"])
+        if isinstance(body, dict):
+            for k, v in list(body.items()):
+                if isinstance(v, str) and v in ids:
+                    body[k] = prefix + v
+        out.append(ESC(head, separators=(",", ":")) + "||" +
+                   (ESC(body, ensure_ascii=False, separators=(",", ":")) if body is not None else rest.rsplit("|", 1)[0]) + "|")
+    return out
+
+
+# ------------------------------------------------------------------ 库文档
+def lib_title(code, key="name"):
+    f = SRC / ("%s_meta.json" % code)
+    if not f.exists():
+        return code
+    try:
+        m = json.load(open(f))
+    except Exception:
+        return code
+    return (m.get(key) or m.get("name") or code)
+
+
+def meta_line(title, doc_type=None):
+    body = {"title": title, "description": "", "tags": [], "source": ""}
+    if doc_type is not None:
+        body["docType"] = doc_type
+    return rec("META", 1, "META", body)
+
+
+def lib_symbol(code):
+    p = SRC / ("%s_sym.esch2" % code)
+    if not p.exists():
+        return None
+    lines = [l for l in p.read_text(encoding="utf-8").split("\n") if l.strip()]
+    docs = split_docs(lines)
+    if not docs:
+        return None
+    d = docs[0]
+    body = [meta_line(lib_title(code), 2)] + prefix_ids(d["lines"], code[-4:] + "_")
+    # 符号名 / partId
+    part_id, bbox = None, [0, 0, 0, 0]
+    for l in body:
+        hh, rest = l.split("||", 1)
+        if json.loads(hh).get("type") == "PART":
+            b = json.loads(rest.rsplit("|", 1)[0])
+            part_id, bbox = b.get("title"), b.get("BBOX", bbox)
+    return {"uuid": d["uuid"], "head": d["head"], "lines": body, "partId": part_id, "bbox": bbox}
+
+
+def lib_footprint(code):
+    p = SRC / ("%s_fp.efp2" % code)
+    if not p.exists():
+        return None
+    lines = [l for l in p.read_text(encoding="utf-8").split("\n") if l.strip()]
+    docs = split_docs(lines)
+    if not docs:
+        return None
+    d = docs[0]
+    return {"uuid": d["uuid"], "head": d["head"],
+            "lines": [meta_line(lib_title(code, "fpName"), None)] + prefix_ids(d["lines"], code[-4:] + "_")}
+
+
+# ------------------------------------------------------------------ 方块兜底符号
+def block_symbol(name, pins, uid):
+    """无料号的件（测试点/天线/NC 焊盘）用方块符号"""
+    part = name + ".1"
+    L = ['{"type":"DOCHEAD","ticket":1010}||%s|' % ESC({
+        "docType": "SYMBOL", "client": "79230b7e7683d4b6", "uuid": uid,
+        "updateTime": 1798637600000, "version": "1798637600000", "editVersion": "4.1.148",
+        "user": {"uuid": uid}}, separators=(",", ":")),
+         rec("META", 1011, "META", {"title": name, "description": "", "tags": [], "docType": 2, "source": ""}),
+         rec("CANVAS", 1012, "CANVAS", {"originX": 0, "originY": 0, "yAxisDirection": "up"}),
+         rec("PART", 1013, part, {"BBOX": [-15, -10, 15, 10], "title": part})]
+    z = 3
+    for i, pin in enumerate(pins):
+        x, y = -25, -5 + i * 10
+        pid = "p" + h(uid + str(pin))
+        L.append(rec("PIN", 1020 + z, pid, {
+            "partId": part, "groupId": "", "locked": False, "zIndex": z, "display": True,
+            "x": x, "y": y, "length": 10, "rotation": 0, "color": None, "pinShape": "NONE",
+            "yAxisDirection": "up"}))
+        z += 1
+        for key, val, zz in (("Pin Name", str(pin), 1), ("Pin Number", str(pin), 2), ("Pin Type", "Undefined", 3)):
+            L.append(rec("ATTR", 1030 + z, "%s%s" % (key[4:5].lower(), pid[1:]), {
+                "partId": part, "groupId": "", "locked": False, "zIndex": z + zz, "parentId": pid,
+                "key": key, "value": val, "keyVisible": False, "valueVisible": key != "Pin Type",
+                "x": x + 13, "y": y, "rotation": 0, "color": None, "fillColor": None,
+                "fontFamily": None, "fontSize": None, "strikeout": False, "underline": False,
+                "italic": False, "fontWeight": False, "align": "LEFT_BOTTOM", "version": "2.0",
+                "yAxisDirection": "up"}))
+            z += 1
+    return {"uuid": uid, "head": L[0], "lines": L[1:], "partId": part, "bbox": [-15, -10, 15, 10]}
+
+
+# ------------------------------------------------------------------ 数据
+def read_csv(p):
+    return list(csv.DictReader(open(p, encoding="utf-8-sig")))
+
+
+def load_nets(p):
+    nets = collections.OrderedDict()
+    for r in read_csv(p):
+        n = (r["Net"] or "").strip()
+        for x in ((r["Node A"] or "").strip(), (r["Node B"] or "").strip()):
+            if n and x and x not in nets.setdefault(n, []):
+                nets[n].append(x)
+    return nets
+
+
+# ------------------------------------------------------------------ 生成
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--board", required=True, choices=["核心板", "底板"])
+    ap.add_argument("--out", default=str(ROOT / "eprj3" / "gen"))
+    a = ap.parse_args()
+    board = a.board
+    outdir = Path(a.out)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    bom = read_csv(sorted(BASE.glob("%s-终稿-v*-BOM.csv" % board))[-1])
+    nets = load_nets(sorted(BASE.glob("映射后-%s-网表.csv" % board))[-1])
+    codes = {r["Designator"].strip(): r["LCSC"].strip()
+             for r in read_csv(BASE / "LCSC-位号映射.csv")
+             if r["Board"].strip() == board and r["LCSC"].strip().startswith("C")}
+    meta = {}
+    for f in SRC.glob("*_meta.json"):
+        meta[f.name.split("_")[0]] = json.load(open(f))
+
+    # 模板：取出 图纸符号 / 图纸符号的器件 / 标题块 BLOB / 页骨架
+    # 每块板必须用自己的模板（页面 uuid 不同：核心板 f1c4e6c73b2577db / 底板 d0601dc1b1540cfd）；
+    # 用错会让两块板出现同一个页面 uuid，客户端直接报「文件名重复」加载失败。
+    tpl_p1 = TEMPLATE_PROJ / "sch" / board / "P1.esch2"
+    tpl_lines = [l for l in tpl_p1.read_text(encoding="utf-8").split("\n") if l.strip()]
+    tdocs = split_docs(tpl_lines)
+    draw_sym = next(d for d in tdocs if d["docType"] == "SYMBOL" and d["uuid"] == DRAWING_SYMBOL_UUID)
+    blobs = [d for d in tdocs if d["docType"] == "BLOB"]
+    page = next(d for d in tdocs if d["docType"] == "SCH_PAGE")
+    # 图纸符号对应的 DEVICE（模板里第一个 DEVICE 文档，其 Symbol 指向图纸符号）
+    draw_dev = None
+    for d in tdocs:
+        if d["docType"] != "DEVICE":
+            continue
+        for l in d["lines"]:
+            if '"Symbol"' in l and DRAWING_SYMBOL_UUID in l:
+                draw_dev = d
+                break
+        if draw_dev:
+            break
+
+    # 页骨架：META / CANVAS / 图纸符号那个 COMPONENT 及其 ATTR
+    keep, draw_cid = [], None
+    for l in page["lines"]:
+        hh, rest = l.split("||", 1)
+        head = json.loads(hh)
+        t = head.get("type")
+        if t in ("META", "CANVAS"):
+            keep.append(l)
+        elif t == "COMPONENT":
+            b = json.loads(rest.rsplit("|", 1)[0])
+            if b.get("partId") == DRAWING_PART_ID:
+                draw_cid = head["id"]
+                keep.append(l)
+        elif t == "ATTR":
+            b = json.loads(rest.rsplit("|", 1)[0])
+            if draw_cid and b.get("parentId") == draw_cid:
+                keep.append(l)
+
+    # 每板内嵌：每个唯一 C 号一份 SYMBOL + 一份 FOOTPRINT
+    uniq_codes = sorted(set(codes.values()))
+    sym_docs, fp_docs, symbol_of = [], [], {}
+    seen_sym, seen_fp = set(), set()
+    for c in uniq_codes:
+        s = lib_symbol(c)
+        if s is None:
+            print("  !! %s 缺符号源，跳过（该件将用方块符号）" % c)
+            continue
+        if s["uuid"] not in seen_sym:          # 同 uuid 只内嵌一份
+            sym_docs.append(s)
+            seen_sym.add(s["uuid"])
+        symbol_of[c] = s
+        f = lib_footprint(c)
+        if f is not None and f["uuid"] not in seen_fp:
+            fp_docs.append(f)
+            seen_fp.add(f["uuid"])
+
+    # 引脚（方块符号兜底时要脚号）
+    pins_of = collections.defaultdict(list)
+    for net, nodes in nets.items():
+        for node in nodes:
+            d, _, pin = node.partition("-")
+            if pin not in pins_of[d]:
+                pins_of[d].append(pin)
+
+    # 器件 + 组件
+    devices, comps, fallback_symbols = [], [], []
+    cur_x, cur_y, row_h = 0, 0, 0
+    SHEET_W = 6000
+    for i, b in enumerate(bom):
+        d = b["Designator"].strip()
+        code = codes.get(d)
+        sym = symbol_of.get(code)
+        if sym is None:                                   # 无料号 → 方块符号兜底
+            uid = h("%s:sym:" % board + d)
+            fb = block_symbol("%s_%s" % (b["Part_Number"] or "PART", d),
+                              sorted(pins_of.get(d, ["1"]), key=lambda x: (0, int(x)) if x.isdigit() else (1, x)), uid)
+            fallback_symbols.append(fb)
+            sym = fb
+            symbol_of_key = None
+        else:
+            symbol_of_key = code
+        bw = (sym["bbox"][2] - sym["bbox"][0]) or 60
+        bh = (sym["bbox"][3] - sym["bbox"][1]) or 60
+        if cur_x + bw + 400 > SHEET_W:
+            cur_x, cur_y, row_h = 0, cur_y - row_h - 400, 0
+        x, y = cur_x + bw / 2 + 100, cur_y
+        cur_x += bw + 400
+        row_h = max(row_h, bh)
+
+        # --- DEVICE 文档（每器件一个）
+        dev_uid = h("%s:dev:%s" % (board, d))
+        fp = lib_footprint(code) if code else None
+        attrs = {
+            "Symbol": sym["uuid"],
+            "Designator": d,
+            "Name": (b["Value_Spec"] or b["Part_Number"]),
+            "Description": (b["Value_Spec"] or ""),
+            "Manufacturer Part": (b["Part_Number"] or ""),
+            "Supplier Footprint": (b["Package"] or ""),
+            "Add into BOM": "yes" if b["Mount"].strip() == "SMT" else "no",
+            "Convert to PCB": "yes",
+        }
+        if fp is not None:
+            attrs["Footprint"] = fp["uuid"]
+        if code:
+            attrs["Supplier Part"] = code
+            m = meta.get(code) or {}
+            if m.get("name"):
+                attrs["Manufacturer Part"] = m["name"]
+            if (m.get("otherProperty") or {}).get("Manufacturer"):
+                attrs["Manufacturer"] = m["otherProperty"]["Manufacturer"]
+        devices.append(('{"type":"DOCHEAD","ticket":1060,"id":""}||%s|' % ESC({
+            "docType": "DEVICE", "client": "79230b7e7683d4b6", "uuid": dev_uid,
+            "updateTime": 1798637600000, "version": "1798637600000", "editVersion": "4.1.148",
+            "user": {"uuid": dev_uid}}, separators=(",", ":")),
+            rec("META", 1061, "META", {"title": d, "tags": [], "source": "", "images": [],
+                                       "attributes": attrs})))
+
+        # --- COMPONENT + ATTR
+        cid = h("%s:cmp:%s" % (board, d))
+        comps.append(rec("COMPONENT", 2000 + i, cid, {
+            "partId": sym["partId"], "x": x, "y": y, "rotation": 0, "isMirror": False,
+            "zIndex": 100 + i, "attrs": {"Devices": "[]", "Footprints": "[]", "DeviceName": None,
+                                         "FootprintName": None, "pinClass": {},
+                                         "differentialPairClass": {}, "Symbols": "[]"},
+            "yAxisDirection": "up"}))
+
+        def cattr(key, val, z, show=False, ax=None, ay=None, align="LEFT_BOTTOM"):
+            return rec("ATTR", 3000 + z, h("%s:attr:%s:%s" % (board, d, key)), {
+                "x": ax, "y": ay, "rotation": 0, "color": None, "fontFamily": None,
+                "fontSize": None, "fontWeight": False, "italic": False, "underline": False,
+                "align": align, "value": val, "keyVisible": None, "valueVisible": show,
+                "key": key, "fillColor": None, "parentId": cid, "zIndex": z,
+                "strikeout": False, "locked": False, "yAxisDirection": "up"})
+
+        z = 0
+        comps.append(rec("ATTR", 2100 + i, h("%s:a:uid:%s" % (board, d)), {
+            "x": None, "y": None, "rotation": None, "color": None, "fontFamily": None,
+            "fontSize": None, "fontWeight": None, "italic": None, "underline": None, "align": None,
+            "value": "gge" + h("%suid:%s" % (board, d), 6), "keyVisible": None, "valueVisible": None,
+            "key": "Unique ID", "fillColor": None, "parentId": cid, "zIndex": z,
+            "strikeout": None, "locked": False, "yAxisDirection": "up"}))
+        z += 1
+        comps.append(cattr("Symbol", sym["uuid"], z)); z += 1
+        comps.append(cattr("Device", dev_uid, z)); z += 1
+        comps.append(cattr("Footprint", fp["uuid"] if fp else None, z)); z += 1
+        comps.append(cattr("Designator", d, z, True, x - 40, y + 30)); z += 1
+        comps.append(cattr("Name", b["Value_Spec"] or b["Part_Number"], z, True, x - 40, y - 30)); z += 1
+        comps.append(cattr("Description", b["Value_Spec"], z)); z += 1
+        comps.append(cattr("Manufacturer Part", b["Part_Number"], z)); z += 1
+        comps.append(cattr("Supplier Footprint", b["Package"], z)); z += 1
+        comps.append(cattr("Supplier Part", code, z)); z += 1
+        comps.append(cattr("Add into BOM", "yes" if b["Mount"].strip() == "SMT" else "no", z)); z += 1
+        comps.append(cattr("Convert to PCB", "yes", z)); z += 1
+
+    # ------------------------------------------------------------------ 组装
+    out = []
+    out.append(draw_sym["head"]); out += draw_sym["lines"]
+    for s in sym_docs:
+        out.append(s["head"]); out += s["lines"]
+    for fb in fallback_symbols:
+        out.append(fb["head"]); out += fb["lines"]
+    for f in fp_docs:
+        out.append(f["head"]); out += f["lines"]
+    if draw_dev:
+        out.append(draw_dev["head"]); out += draw_dev["lines"]
+    for dev in devices:
+        out.append(dev[0]); out.append(dev[1])
+    for bl in blobs:
+        out.append(bl["head"]); out += bl["lines"]
+    out.append(page["head"]); out += keep
+    out += comps
+
+    path = outdir / ("P1-%s.esch2" % board)
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("[%s] %d 器件 | 官方符号 %d 个 / 官方封装 %d 个 / 方块兜底 %d | 记录 %d 行 → %s"
+          % (board, len(bom), len(sym_docs), len(fp_docs), len(fallback_symbols), len(out), path.name))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
