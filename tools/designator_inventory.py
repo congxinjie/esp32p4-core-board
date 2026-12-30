@@ -25,7 +25,12 @@ def inventory(tag, bom_path):
     rows = list(csv.DictReader(open(bom_path, encoding="utf-8-sig")))
     used = [r["Designator"].strip() for r in rows]
     print("== %s (%d 器件)  %s" % (tag, len(used), bom_path.name))
-    prefixes = sorted({re.match(r"^[A-Za-z]+", d).group(0) for d in used if re.match(r"^[A-Za-z]+", d)})
+    prefs = set()
+    for d in used:
+        m = re.match(r"^[A-Za-z]+", d)
+        if m:
+            prefs.add(m.group(0))
+    prefixes = sorted(prefs)
     for p in prefixes:
         nums = sorted(int(d[len(p):]) for d in used
                       if d.startswith(p) and d[len(p):].isdigit())
