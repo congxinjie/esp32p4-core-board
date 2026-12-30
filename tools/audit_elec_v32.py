@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v3.1 / v3.2 电气自检与回归门禁脚本（替代已过时的 v2 audit_elec.py）
+
+把第二轮评审中发现的 H1~H8 硬伤及全套电气/BOM/BTB 规则固化为自动化机检。
+
+用法:
+    python3 tools/audit_elec_v32.py 数据终稿-v3.2
+    python3 tools/audit_elec_v32.py 数据终稿-v3.1   # 可对比看到 v3.1 触发的失败项
+
+退出码: 0 = 无 ❌ 阻断项; 1 = 存在 ❌ 阻断项
+"""
+import collections
+import csv
+import re
+import sys
+from pathlib import Path
+
+
+def find_file(base: Path, candidates):
+    for name in candidates:
+        p = base / name
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"在 {base} 下找不到任一文件: {candidates}")
+
+
+def load_net(path: Path):
+    nets = collections.defaultdict(set)
+    for r in csv.DictReader(open(path, encoding="utf-8-sig")):
+        net = (r.get("Net") or "").strip()
+        if not net:
+            continue
+        for col in ("Node A", "Node B"):
+            v = (r.get(col) or "").strip()
+            if v and "-" in v:
+                d, p = v.split("-", 1)
+                nets[net].add((d.strip(), p.strip()))
+    return nets
+
+
+def load_bom(path: Path):
+    rows = list(csv.DictReader(open(path, encoding="utf-8-sig")))
+    return rows, {r["Designator"].strip(): r for r in rows}
+
+
+def netof(nets, desig, pin):
+    for n, ns in nets.items():
+        if (desig, pin) in ns:
+            return n
+    return None
+
+
+def pins_of(nets, desig):
+    out = {}
+    for n, ns in nets.items():
+        for d, p in ns:
+            if d == desig:
+                out[p] = n
+    return out
+
+
+def parse_ohms(spec: str):
+    """解析常见阻值，如 261R / 316R / 10K / 499K / 0R / 4.02K"""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*([KkMmRrΩ])", spec or "")
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2).upper()
+    if unit == "K":
+        return val * 1e3
+    if unit == "M":
+        return val * 1e6
+    return val
+
+
+def main():
+    base = Path(sys.argv[1] if len(sys.argv) > 1 else "数据终稿-v3.2")
+    core_net_p = find_file(base, ["核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
+    core_bom_p = find_file(base, ["核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
+    car_net_p = find_file(base, ["底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
+    car_bom_p = find_file(base, ["底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
+
+    core = load_net(core_net_p)
+    car = load_net(car_net_p)
+    cb_rows, cb = load_bom(core_bom_p)
+    kb_rows, kb = load_bom(car_bom_p)
+
+    results = []
+
+    def check(tag, code, msg):
+        results.append((tag, code, msg))
+
+    # ====================================================================
+    # A. 基础结构与跨板 BTB 门禁
+    # ====================================================================
+    for label, nets, bom_rows in (("核心板", core, cb_rows), ("底板", car, kb_rows)):
+        seen, dup = {}, []
+        for n, ns in nets.items():
+            for node in ns:
+                if node in seen and seen[node] != n:
+                    dup.append((node, seen[node], n))
+                seen[node] = n
+        check("✅" if not dup else "❌", f"STRUCT-{label}-G1",
+              f"{label}节点唯一（短路数={len(dup)}）" + (f" {dup[:3]}" if dup else ""))
+
+        solo = [n for n, ns in nets.items() if len(ns) < 2 and not n.startswith("NC_")]
+        check("✅" if not solo else "❌", f"STRUCT-{label}-G2",
+              f"{label}无裸单节点网络（违规={len(solo)}）" + (f" {solo[:4]}" if solo else ""))
+
+        # 被动件 2 脚检查（排除 NC 焊盘或标 DNP 的单脚情况，实际所有 R/C/L 均应有 1/2 两脚）
+        bad_rcl = []
+        for r in bom_rows:
+            d = r["Designator"].strip()
+            if re.match(r"^[RCL]\d+$", d):
+                ps = set(pins_of(nets, d).keys())
+                if ps != {"1", "2"}:
+                    bad_rcl.append((d, sorted(ps)))
+        check("✅" if not bad_rcl else "❌", f"STRUCT-{label}-RCL",
+              f"{label}阻容感双脚完整（缺脚={len(bad_rcl)}）" + (f" {bad_rcl[:4]}" if bad_rcl else ""))
+
+    btb_mismatch = []
+    for j in ("J1", "J2"):
+        for pin in range(1, 51):
+            cn = netof(core, j, str(pin))
+            kn = netof(car, j, str(pin))
+            if cn != kn or cn is None:
+                btb_mismatch.append((f"{j}-{pin}", cn, kn))
+    check("✅" if not btb_mismatch else "❌", "BTB-100",
+          f"跨板 BTB1+BTB2 100针逐针一致（不一致={len(btb_mismatch)}）"
+          + (f" {btb_mismatch[:4]}" if btb_mismatch else ""))
+
+    # ====================================================================
+    # B. 核心板 ESP32-P4 v3.x 电源与外围硬门禁
+    # ====================================================================
+    vdd_hp_pins = {p: netof(core, "U1", p) for p in ("26", "54", "76", "91")}
+    check("✅" if all(v == "VDD_HP" for v in vdd_hp_pins.values()) else "❌", "P4-VDDHP",
+          f"ESP32-P4 VDD_HP 四脚(26/54/76/91)全接: {vdd_hp_pins}")
+
+    fb_ok = (netof(core, "U1", "78") == "DCDC_FB" and netof(core, "U1", "79") == "DCDC_EN"
+             and parse_ohms(cb["R15"]["Value_Spec"]) == 0.0
+             and parse_ohms(cb["R3"]["Value_Spec"]) == 0.0)
+    check("✅" if fb_ok else "❌", "P4-DCDC-CTRL",
+          "ESP32-P4 FB_DCDC(78)/EN_DCDC(79) 经 0Ω 直连外部 DCDC")
+
+    # H8: 严防 R1/R2/C37 被覆盖回 DNP
+    fb_mounts = {d: cb[d]["Mount"].strip() for d in ("R1", "R2", "C37")}
+    check("✅" if all(m == "SMT" for m in fb_mounts.values()) else "❌", "H8-P4-FB-SMT",
+          f"ESP32-P4 v3.x 必贴反馈件 R1/R2/C37 Mount={fb_mounts}（严禁为 DNP）")
+
+    check("✅" if cb["U2"]["Part_Number"].strip() == "TLV62569DBVR" else "❌", "P4-U2",
+          f"核心板 U2 型号={cb['U2']['Part_Number']}（白名单 SOT-23-5）")
+
+    # H7: C31 容量检查
+    c31_spec = cb["C31"]["Value_Spec"]
+    c31_ok = "0.1uF" in c31_spec or "100nF" in c31_spec
+    check("✅" if c31_ok else "⚠️", "H7-C31",
+          f"核心板 C31(C6_CHIP_PU)={c31_spec}（推荐 0.1uF 避免 U1-63 拉低浪涌）")
+
+    # ====================================================================
+    # C. 底板充电(BQ25606) / 电源树 / 4G 射频硬门禁 (H1~H8)
+    # ====================================================================
+    # H1(按 datasheet 修正): BQ25606 的 D+/D- 只能「悬空」或「本地短接」，绝不能挂 USB_FS/GND。
+    #   依据 bq25606 datasheet Table 9-2 与 8.5 节：
+    #     远程判为 unknown 适配器 → IINDPM 由 ILIM 电阻决定（K_ILIM=478A·Ω，261Ω→1.83A）；
+    #     若本地短接成 DCP → IINDPM 固定 2.4A，ILIM 电阻失效（对 5V/2A 头偏激进）。
+    dp_net = netof(car, "U12", "3")
+    dm_net = netof(car, "U12", "4")
+    forbidden = {"USB_FS_P", "USB_FS_N", "USB_DP", "USB_DM", "GND"}
+    if dp_net in forbidden or dm_net in forbidden:
+        check("❌", "H1-BQ-DPDM",
+              f"BQ25606 D+(3)={dp_net}, D-(4)={dm_net} —— 严禁接 USB_FS/D±/GND")
+    elif dp_net is None and dm_net is None:
+        check("✅", "H1-BQ-DPDM",
+              "BQ25606 D+(3)/D-(4) 悬空 → 判 unknown 适配器 → IINDPM 由 ILIM(R31) 决定（datasheet Table 9-2 / 8.5 节）")
+    elif dp_net == dm_net:
+        check("⚠️", "H1-BQ-DPDM",
+              f"BQ25606 D+/D- 本地短接成 {dp_net} → 强制 DCP → IINDPM 固定 2.4A、ILIM(R31) 失效（datasheet Table 9-2）")
+    else:
+        check("⚠️", "H1-BQ-DPDM",
+              f"BQ25606 D+={dp_net}, D-={dm_net} 各自接别的网络，需人工确认")
+
+    r31_ohm = parse_ohms(kb["R31"]["Value_Spec"])
+    r32_ohm = parse_ohms(kb["R32"]["Value_Spec"])
+    i_ilim = 478.0 / r31_ohm if r31_ohm else 0
+    i_ichg = 677.0 / r32_ohm if r32_ohm else 0
+    check("✅" if 1.6 <= i_ilim <= 2.1 else "⚠️", "H1-BQ-ILIM",
+          f"BQ25606 R31={kb['R31']['Value_Spec']} → IINDPM={i_ilim:.2f}A（5V/2A 推荐 1.8~2.0A）；"
+          f"R32={kb['R32']['Value_Spec']} → ICHG={i_ichg:.2f}A")
+
+    # BQ25606 关键控制脚复核
+    bq_ctl = (netof(car, "U12", "6") == "GND" and netof(car, "U12", "9") == "GND"
+              and netof(car, "U12", "11") == "TS_N"
+              and netof(car, "U12", "13") == "VBAT" and netof(car, "U12", "15") == "VSYS")
+    check("✅" if bq_ctl else "❌", "BQ-PINS",
+          "BQ25606 OTG=GND / CE=GND / TS=TS_N / BAT=VBAT / SYS=VSYS")
+
+    # Air780E Pin61 VBUS 不得接 VBAT/VSYS
+    p61 = netof(car, "U1", "61")
+    check("✅" if p61 not in ("VBAT", "VSYS") else "❌", "4G-VBUS",
+          f"Air780E Pin61(VBUS)={p61}（不得挂 VBAT/VSYS，防止睡不着）")
+
+    # VSYS 储能电容检查（C4 220uF×2 或 470uF + 33pF + 10pF）
+    vsys_caps = [d for d, p in car["VSYS"] if d.startswith("C")]
+    has_rf_33 = any("33pF" in kb[c]["Value_Spec"] for c in vsys_caps if c in kb)
+    has_rf_10 = any("10pF" in kb[c]["Value_Spec"] for c in vsys_caps if c in kb)
+    bulk_10v = [c for c in vsys_caps if c in kb and ("220uF" in kb[c]["Value_Spec"] or "470uF" in kb[c]["Value_Spec"]) and "10V" in kb[c]["Value_Spec"]]
+    check("✅" if (len(bulk_10v) >= 2 and has_rf_33 and has_rf_10) else "⚠️", "VSYS-CAPS",
+          f"VSYS 10V 大容量钽电容={bulk_10v}（推荐 2×220uF/10V），射频退耦 33pF={has_rf_33}, 10pF={has_rf_10}")
+
+    # H2: 4G 天线真 π 型匹配（ANT_4G 含 U1-35/C48-1/R38-1，ANT_4G_MATCH 含 R38-2/C49-1/J10-1）
+    ant1 = car.get("ANT_4G", set())
+    ant2 = car.get("ANT_4G_MATCH", set())
+    pi_ok = ({("U1", "35"), ("C48", "1"), ("R38", "1")} <= ant1
+             and {("R38", "2"), ("C49", "1"), ("J10", "1")} <= ant2)
+    check("✅" if pi_ok else "❌", "H2-RF-PI",
+          f"4G 天线真 π 型匹配：ANT_4G={sorted(ant1)}, ANT_4G_MATCH={sorted(ant2)}")
+
+    # H3: NANO-SIM J3 引脚网络核对（7 必须是 SIM_DATA -> C7）
+    j3_pins = pins_of(car, "J3")
+    sim_ok = (j3_pins.get("1") == "SIM_VDD" and j3_pins.get("2") == "SIM_RST"
+              and j3_pins.get("3") == "SIM_CLK" and j3_pins.get("5") == "GND"
+              and j3_pins.get("7") == "SIM_DATA")
+    check("✅" if sim_ok else "❌", "H3-SIM-PIN",
+          f"NANO-SIM J3 引脚={j3_pins}（换库时务必映为 1→C1, 2→C2, 3→C3, 5→C5, 7→C7）")
+
+    # H4: U8(NS4150B) CTRL 不能只有下拉电阻与测试点（必须有驱动源或上拉/选通阻）
+    ctrl_nodes = car.get("AUDIO_CTRL", set())
+    ctrl_desigs = {d for d, _ in ctrl_nodes}
+    ctrl_has_driver = len(ctrl_desigs - {"U8", "R39", "TP11"}) > 0
+    check("✅" if ctrl_has_driver else "❌", "H4-AMP-CTRL",
+          f"U8 NS4150B CTRL 网络节点={sorted(ctrl_nodes)}（须有使能驱动源，不可永久下拉静音）")
+
+    # H5: MIPI ESD 不得跨 CSI(J5) 与 DSI(J7) 混拼在同一颗芯片
+    mixed_esd = []
+    for d, r in kb.items():
+        if "ESD5304D" in r.get("Part_Number", ""):
+            nets_on_chip = set(pins_of(car, d).values()) - {"GND"}
+            has_csi = any(n.startswith("CSI_") for n in nets_on_chip)
+            has_dsi = any(n.startswith("DSI_") for n in nets_on_chip)
+            if has_csi and has_dsi:
+                mixed_esd.append((d, sorted(nets_on_chip)))
+    check("✅" if not mixed_esd else "❌", "H5-ESD-SPLIT",
+          f"MIPI ESD 按座子独立配置（跨接口混拼数={len(mixed_esd)}）"
+          + (f" {mixed_esd}" if mixed_esd else ""))
+
+    # H8a: BOM Part_Number 与 Value_Spec 数值冲突校验（抓 R20: 1K vs 470R 类错误）
+    pn_conflicts = []
+    for label, rows in (("核心板", cb_rows), ("底板", kb_rows)):
+        for r in rows:
+            d = r["Designator"].strip()
+            pn = r["Part_Number"].strip()
+            vs = r["Value_Spec"].strip()
+            if re.match(r"^[R]\d+$", d):
+                v1, v2 = parse_ohms(pn), parse_ohms(vs)
+                if v1 is not None and v2 is not None and abs(v1 - v2) > 1e-6:
+                    pn_conflicts.append((label, d, pn, vs))
+    check("✅" if not pn_conflicts else "❌", "H8-BOM-CONFLICT",
+          f"电阻 BOM Part_Number 与 Value_Spec 一致（冲突={len(pn_conflicts)}）"
+          + (f" {pn_conflicts}" if pn_conflicts else ""))
+
+    # H8b: PG_N 死胡同检查
+    pg_nodes = car.get("PG_N", set())
+    pg_useful = len(pg_nodes) >= 3  # U12-7 + R30-1 + 至少一个 TP/LED/BTB
+    check("✅" if pg_useful else "⚠️", "H8-PG-DEADEND",
+          f"BQ25606 PG_N 节点={sorted(pg_nodes)}（建议挂测试点或删上拉避免死胡同）")
+
+    # R43 电源隔离跳线检查
+    has_iso = "3V3_REG" in car and any(d == "R43" for d, _ in car["3V3_REG"]) and any(d == "R43" for d, _ in car["3V3"])
+    check("✅" if has_iso else "⚠️", "PWR-ISO-R43",
+          "底板 3V3_REG ↔ R43(0805 0Ω) ↔ 3V3 隔离跳线已配置" if has_iso else "未配置 3V3 隔离跳线 R43（首版调板建议补上）")
+
+    # 人工必复核提醒（不阻断退出码，但每轮打印防遗忘）
+    check("⚠️", "MAN-H6-BACKFEED", "固件红线：开启/关闭 PWR_EN(3V3_PERIPH) 前，所有 J5/J6/J7 关联 GPIO 必须置低或高阻防倒灌")
+    check("⚠️", "MAN-DF40C-3D", "投板前必做：DF40C-50 公母座 STEP 3D 虚拟合装，实测 Pin1↔Pin1 对齐且无 2.5mm 开关顶高干涉")
+    check("⚠️", "MAN-AR2025-005", "投板前必做：联网阅读乐鑫 AR2025-005 原文 PDF 复核 L1/C36/ESP-IDF 要求")
+
+    # 打印输出
+    print(f"=== 电气与工程门禁自检 ({base}) ===\n")
+    for tag, code, msg in results:
+        print(f"{tag} [{code:<16s}] {msg}")
+
+    n_ok = sum(1 for t, _, _ in results if t == "✅")
+    n_warn = sum(1 for t, _, _ in results if t == "⚠️")
+    n_fail = sum(1 for t, _, _ in results if t == "❌")
+    print(f"\n汇总：✅ 通过 {n_ok} 项 / ⚠️ 关注与人工门禁 {n_warn} 项 / ❌ 阻断项 {n_fail} 项")
+    sys.exit(1 if n_fail else 0)
+
+
+if __name__ == "__main__":
+    main()
