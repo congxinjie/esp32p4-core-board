@@ -24,7 +24,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "数据终稿-v3.3"
+_dens = sorted(ROOT.glob("数据终稿-v*"), key=lambda p: [int(x) for x in re.findall(r"\d+", p.name)])
+BASE = _dens[-1] if _dens else ROOT / "数据终稿-v3.3"
 SRC = ROOT / "eprj3" / "库" / "src"
 TEMPLATE_PROJ = Path.home() / "文档/LCEDA-Pro/projects/esp32p4-v2"
 DRAWING_SYMBOL_UUID = "b1bd943559eb0f68"     # 图纸符号（Draeing-Symbol_A4）

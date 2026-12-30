@@ -74,10 +74,10 @@ def parse_ohms(spec: str):
 
 def main():
     base = Path(sys.argv[1] if len(sys.argv) > 1 else "数据终稿-v3.2")
-    core_net_p = find_file(base, ["核心板-终稿-v3.3-网表.csv", "核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
-    core_bom_p = find_file(base, ["核心板-终稿-v3.3-BOM.csv", "核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
-    car_net_p = find_file(base, ["底板-终稿-v3.3-网表.csv", "底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
-    car_bom_p = find_file(base, ["底板-终稿-v3.3-BOM.csv", "底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
+    core_net_p = find_file(base, ["核心板-终稿-v3.4-网表.csv", "核心板-终稿-v3.3-网表.csv", "核心板-终稿-v3.4-网表.csv", "核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
+    core_bom_p = find_file(base, ["核心板-终稿-v3.4-BOM.csv", "核心板-终稿-v3.3-BOM.csv", "核心板-终稿-v3.4-BOM.csv", "核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
+    car_net_p = find_file(base, ["底板-终稿-v3.4-网表.csv", "底板-终稿-v3.3-网表.csv", "底板-终稿-v3.4-网表.csv", "底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
+    car_bom_p = find_file(base, ["底板-终稿-v3.4-BOM.csv", "底板-终稿-v3.3-BOM.csv", "底板-终稿-v3.4-BOM.csv", "底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
 
     core = load_net(core_net_p)
     car = load_net(car_net_p)
@@ -172,6 +172,11 @@ def main():
     dp_net = netof(car, "U12", "3")
     dm_net = netof(car, "U12", "4")
     _forbid = {"USB_FS_P", "USB_FS_N", "USB_DP", "USB_DM", "GND"}
+    # 标了 NC_* 网络 = 有意悬空（v3.4 起），等价于"没接网络"
+    if dp_net and dp_net.startswith("NC_"):
+        dp_net = None
+    if dm_net and dm_net.startswith("NC_"):
+        dm_net = None
     if dp_net in _forbid or dm_net in _forbid:
         check("❌", "H1-BQ-DPDM", f"BQ25606 D+(3)={dp_net}, D-(4)={dm_net} —— 严禁接 USB_FS/D±/GND")
     elif dp_net is None and dm_net is None:
@@ -318,6 +323,56 @@ def main():
           f"底板 QFN 散热焊盘接 GND：U6-EP(25)={'OK' if u6_ep_ok else '缺失'}, U7-EP(21)={'OK' if u7_ep_ok else '缺失'}")
     check("✅" if j3_eh_ok else "❌", "H9-J3-EH",
           f"NANO-SIM J3 四个壳体脚接 GND：已接={j3_eh_pins}（需 EH1~EH4 全部接 GND）")
+
+    # COVER-PINS: 立创符号里的每个脚都必须有归属（真网络或 NC_*）—— 取代之前的"未连脚"人工看
+    import json as _json
+    _src = Path(__file__).resolve().parent.parent / "eprj3" / "库" / "src"
+    _codes = {}
+    _cm = base / "LCSC-位号映射.csv"
+    if _cm.exists():
+        for r in csv.DictReader(open(_cm, encoding="utf-8-sig")):
+            _codes[(r["Board"].strip(), r["Designator"].strip())] = r["LCSC"].strip()
+
+    def _sym_pins(code):
+        f = _src / ("%s_sym.esch2" % code)
+        if not f.exists():
+            return None
+        ids, at = set(), []
+        for line in f.read_text(encoding="utf-8").split("\n"):
+            if not line.strip():
+                continue
+            hh, rest = line.split("||", 1)
+            hh = _json.loads(hh)
+            if hh.get("type") == "PIN":
+                ids.add(hh["id"])
+            elif hh.get("type") == "ATTR":
+                try:
+                    at.append(_json.loads(rest.rsplit("|", 1)[0]))
+                except Exception:
+                    pass
+        return [str(a.get("value")) for a in at if a.get("key") == "Pin Number" and a.get("parentId") in ids]
+
+    _cache, _missing = {}, []
+    # COVER-PINS 必须用「映射后」网表（脚号已是库脚号）；没有映射后文件就退回原网表
+    _nets = {}
+    for label, alt in (("核心板", core), ("底板", car)):
+        mp = base / ("映射后-%s-网表.csv" % label)
+        _nets[label] = load_net(mp) if mp.exists() else alt
+    for label, nets in (("核心板", _nets["核心板"]), ("底板", _nets["底板"])):
+        used = collections.defaultdict(set)
+        for n, ns in nets.items():
+            for d, p in ns:
+                used[d].add(p)
+        for (b, d), c in _codes.items():
+            if b != label or not c:
+                continue
+            if c not in _cache:
+                _cache[c] = _sym_pins(c)
+            for pin in _cache[c] or []:
+                if pin not in used.get(d, set()):
+                    _missing.append("%s-%s(%s)" % (d, pin, c))
+    check("✅" if not _missing else "❌", "COVER-PINS",
+          "立创符号每个脚都有归属（真网络或 NC_*）" + ("" if not _missing else " 缺 %d: %s" % (len(_missing), _missing[:6])))
 
     check("⚠️", "MAN-H6-BACKFEED", "固件红线：开启/关闭 PWR_EN(3V3_PERIPH) 前，所有 J5/J6/J7 关联 GPIO 必须置低或高阻防倒灌")
     check("⚠️", "MAN-DF40C-3D", "投板前必做：DF40C-50 公母座 STEP 3D 虚拟合装，实测 Pin1↔Pin1 对齐且无 2.5mm 开关顶高干涉")

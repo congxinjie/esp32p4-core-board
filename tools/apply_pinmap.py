@@ -60,15 +60,14 @@ def load_pinmap(base):
 
 
 def load_codes(base):
-    """位号 → C 号（来自 LCSC映射*.csv 的多位号串；也可由 LCSC-位号映射.csv 直接给）"""
+    """(板, 位号) → C 号。必须带板名：核心板 U1=ESP32-P4、底板 U1=Air780E 是同名不同料。"""
     m = {}
     f = base / "LCSC-位号映射.csv"
     if f.exists():
         for r in csv.DictReader(open(f, encoding="utf-8-sig")):
             c = (r.get("LCSC") or "").strip()
             if c.startswith("C"):
-                m[r["Designator"].strip()] = c
-        return m
+                m[(r["Board"].strip(), r["Designator"].strip())] = c
     return m
 
 
@@ -90,12 +89,12 @@ def main():
     errs, mapping_log = [], []
 
     # 库符号脚号缓存
-    for des, code in codes.items():
+    for (_b, _d), code in codes.items():
         if code not in pin_cache:
             pin_cache[code] = symbol_pins(code)
 
     for board in ("核心板", "底板"):
-        f = sorted(base.glob("%s-终稿-v*-网表.csv" % board))[-1]
+        f = sorted(base.glob("%s-终稿-v*-网表.csv" % board))[-1]   # 永远读「映射前」的网表
         nets = load_nets(f)
         out, used, unknown, badpin = [], 0, [], []
         for net, nodes in nets.items():
@@ -108,13 +107,13 @@ def main():
                         mapping_log.append([board, net, node, "%s-%s" % (des, pin)])
                         used += 1
                         # 核对该脚号是否存在于库符号
-                        code = codes.get(des)
+                        code = codes.get((board, des))
                         if code and pin_cache.get(code) is not None and pin not in pin_cache[code]:
                             badpin.append((des, tok, pin, code))
                 else:
                     expanded.append(node)
                     # 非映射件也核对：数字脚号必须在库符号里
-                    code = codes.get(des)
+                    code = codes.get((board, des))
                     if code and pin_cache.get(code) is not None and tok not in pin_cache[code]:
                         unknown.append((des, tok, code))
             expanded = list(dict.fromkeys(expanded))
