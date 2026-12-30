@@ -74,10 +74,16 @@ def parse_ohms(spec: str):
 
 def main():
     base = Path(sys.argv[1] if len(sys.argv) > 1 else "数据终稿-v3.2")
-    core_net_p = find_file(base, ["核心板-终稿-v3.4-网表.csv", "核心板-终稿-v3.3-网表.csv", "核心板-终稿-v3.4-网表.csv", "核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
-    core_bom_p = find_file(base, ["核心板-终稿-v3.4-BOM.csv", "核心板-终稿-v3.3-BOM.csv", "核心板-终稿-v3.4-BOM.csv", "核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
-    car_net_p = find_file(base, ["底板-终稿-v3.4-网表.csv", "底板-终稿-v3.3-网表.csv", "底板-终稿-v3.4-网表.csv", "底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
-    car_bom_p = find_file(base, ["底板-终稿-v3.4-BOM.csv", "底板-终稿-v3.3-BOM.csv", "底板-终稿-v3.4-BOM.csv", "底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
+    def _pick(pat):
+        cands = sorted(base.glob(pat), key=lambda x: [int(v) for v in re.findall(r"\d+", x.name)])
+        if not cands:
+            raise FileNotFoundError("在 %s 下找不到 %s" % (base, pat))
+        return cands[-1]
+
+    core_net_p = _pick("核心板-终稿-v*-网表.csv")
+    core_bom_p = _pick("核心板-终稿-v*-BOM.csv")
+    car_net_p = _pick("底板-终稿-v*-网表.csv")
+    car_bom_p = _pick("底板-终稿-v*-BOM.csv")
 
     core = load_net(core_net_p)
     car = load_net(car_net_p)
@@ -182,11 +188,11 @@ def main():
     elif dp_net is None and dm_net is None:
         check("✅", "H1-BQ-DPDM",
               "BQ25606 D+(3)/D-(4) 悬空 → 判 unknown 适配器 → IINDPM 由 ILIM(R31) 决定（datasheet Table 9-2）")
-    elif dp_net == dm_net:
-        check("⚠️", "H1-BQ-DPDM",
-              f"BQ25606 D+/D- 本地短接成 {dp_net} → 强制 DCP → IINDPM 固定 2.4A、ILIM(R31) 失效")
     else:
-        check("⚠️", "H1-BQ-DPDM", f"BQ25606 D+={dp_net}, D-={dm_net} 各接别的网络，需人工确认")
+        # TI 手册 SLVA924：要用 ILIM 就必须让 BQ25606 把适配器判成 unknown → D+/D- 必须悬空。
+        # 一旦接了任何真网络（含短接成 DCP）→ 直接阻断，杜绝后续轮次被改回短接。
+        check("❌", "H1-BQ-DPDM",
+              f"BQ25606 D+(3)={dp_net}, D-(4)={dm_net} 接上了真网络（必须悬空/标 NC）")
 
     r31_ohm = parse_ohms(kb["R31"]["Value_Spec"])
     r32_ohm = parse_ohms(kb["R32"]["Value_Spec"])
@@ -323,6 +329,60 @@ def main():
           f"底板 QFN 散热焊盘接 GND：U6-EP(25)={'OK' if u6_ep_ok else '缺失'}, U7-EP(21)={'OK' if u7_ep_ok else '缺失'}")
     check("✅" if j3_eh_ok else "❌", "H9-J3-EH",
           f"NANO-SIM J3 四个壳体脚接 GND：已接={j3_eh_pins}（需 EH1~EH4 全部接 GND）")
+
+    # PAD-PAIR: 有些立创封装「一个触点给 2 个焊盘」（15P 的座 = 30 个焊盘，同 x 上下两排）。
+    # 判别法：立创描述里的触点数（如 "15P"）与封装焊盘数比 —— 焊盘数 ≈ 2×触点数 就必须用
+    # 引脚映射表把触点号展开成「一对焊盘」。（不能只看"同 x 多焊盘"：DF40C-50 这种双排连接器
+    # 也是同 x 一对，但那是两个不同触点。）
+    import json as _jp
+    import re as _re
+    _pad_src = Path(__file__).resolve().parent.parent / "eprj3" / "库" / "src"
+    _codes_pp = {}
+    _cmf = base / "LCSC-位号映射.csv"
+    if _cmf.exists():
+        for _r in csv.DictReader(open(_cmf, encoding="utf-8-sig")):
+            _codes_pp[(_r["Board"].strip(), _r["Designator"].strip())] = _r["LCSC"].strip()
+    _expanded = set()
+    _pmf = base / "引脚映射表.csv"
+    if _pmf.exists():
+        for _r in csv.DictReader(open(_pmf, encoding="utf-8-sig")):
+            if "," in (_r["库符号脚号"] or ""):
+                _expanded.add(_r["位号"].strip())
+    _pp_bad, _cache2 = [], {}
+    for (_b, _d), _c in _codes_pp.items():
+        if not _c or _d in _expanded:
+            continue
+        if _c not in _cache2:
+            _mf = _pad_src / ("%s_meta.json" % _c)
+            _fp = _pad_src / ("%s_fp.efp2" % _c)
+            _np, _pads = None, None
+            if _mf.exists() and _fp.exists():
+                _m = _jp.loads(_mf.read_text(encoding="utf-8"))
+                _txt = " ".join([str(_m.get("name", "")), str(_m.get("description", "")),
+                                 _jp.dumps(_m.get("otherProperty", {}), ensure_ascii=False)])
+                _g = _re.search(r"P数[:：]?\s*(\d+)\s*P|(\d+)\s*P\b", _txt)
+                if _g:
+                    _np = int(_g.group(1) or _g.group(2))
+                _n, _xs = 0, {}
+                for line in _fp.read_text(encoding="utf-8").split("\n"):
+                    if '"type":"PAD"' not in line:
+                        continue
+                    _n += 1
+                    try:
+                        _bd = _jp.loads(line.split("||", 1)[1].rsplit("|", 1)[0])
+                        _k = round(_bd.get("centerX", 0), 1)
+                        _xs[_k] = _xs.get(_k, 0) + 1
+                    except Exception:
+                        pass
+                # 只认「每个触点位置恰好 2 个焊盘」＝一触点双焊盘；
+                # 2P/4 焊盘那种（BT1/J9 的两端固定耳）x 各不相同，不算。
+                _pads = _n if (_xs and max(_xs.values()) == 2 and len(_xs) == _np) else 0
+            _cache2[_c] = (_np, _pads)
+        _np, _pads = _cache2[_c]
+        if _np and _pads and _pads >= 2 * _np:
+            _pp_bad.append("%s(%s: %dP / %d 焊盘)" % (_d, _c, _np, _pads))
+    check("✅" if not _pp_bad else "❌", "PAD-PAIR",
+          "一触点双焊盘的封装都已展开成焊盘对" + ("" if not _pp_bad else " 未展开: %s" % _pp_bad[:6]))
 
     # COVER-PINS: 立创符号里的每个脚都必须有归属（真网络或 NC_*）—— 取代之前的"未连脚"人工看
     import json as _json
