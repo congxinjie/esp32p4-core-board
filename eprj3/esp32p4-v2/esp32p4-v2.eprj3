@@ -1,0 +1,113 @@
+{
+  "name": "esp32p4-v2",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-30 21:34:39",
+  "updated_at": "2026-12-30 21:34:39",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "ESP32-P4 核心板+底板 v2：由 数据终稿-v2 六份 CSV 生成（PinMap/BOM/网表/BTB）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "5013e3c73815b3a8",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "95061f6c11be2414": {
+        "uuid": "95061f6c11be2414",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "e888a33e13dba6fe": {
+        "uuid": "e888a33e13dba6fe",
+        "name": "底板",
+        "board": "",
+        "source": "",
+        "version": "1798638685133",
+        "updateTime": 1798638685133
+      },
+      "f3845b6c1493817f": {
+        "uuid": "f3845b6c1493817f",
+        "name": "核心板",
+        "board": "95061f6c11be2414",
+        "source": "",
+        "version": "1798638572740",
+        "updateTime": 1798638572740
+      }
+    },
+    "sheets": {
+      "d0601dc1b1540cfd": {
+        "uuid": "d0601dc1b1540cfd",
+        "title": "P1",
+        "schematic_uuid": "e888a33e13dba6fe",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798638685133",
+        "updateTime": 1798638685133
+      },
+      "f1c4e6c73b2577db": {
+        "uuid": "f1c4e6c73b2577db",
+        "title": "P1",
+        "schematic_uuid": "f3845b6c1493817f",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798638572740",
+        "updateTime": 1798638572740
+      }
+    },
+    "pcbs": {
+      "66bb5a72b5fde114": {
+        "uuid": "66bb5a72b5fde114",
+        "title": "核心板-PCB",
+        "board": "95061f6c11be2414",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798637707290",
+        "updateTime": 1798637707290
+      }
+    },
+    "panels": {
+      "c857882ff7fa8b6c": {
+        "uuid": "c857882ff7fa8b6c",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "5013e3c73815b3a8",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

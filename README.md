@@ -3,10 +3,13 @@
 > 长期项目。**唯一事实来源 = `数据终稿-v2/` 六份 CSV**；本文与 `docs/` 只是说明与结论，不改数据。
 
 **本仓库是什么**：一套「可换核心板 + 外设底板」硬件方案的**设计数据包**（PinMap / BOM / 网表 / BTB 针脚定义）
-与配套的核对文档，全部经过「四道门」自动校验（结果全 0，命令见第三节）。
+与配套的核对文档，全部经过「四道门」自动校验（结果全 0，命令见第三节）；
+外加**由这份 CSV 离线脚本生成、可复现的嘉立创 EDA 专业版工程** `eprj3/esp32p4-v2/`
+（两张原理图：核心板 73 器件 / 88 网 / 364 节点，底板 90 器件 / 116 网 / 445 节点，
+用编辑器自己导出的 Protel2 网表回比 CSV **100% 一致**，见 `docs/04`）。
 
-**本仓库不是什么**：不含原理图 / 已定稿 PCB（`.eprj3` 生成路线还在 `docs/03` 里待定），**没有打样**；
-请当设计参考看，不要直接投板。
+**本仓库不是什么**：**没有封装、没有布线的 PCB**（`pcb/*.epcb2` 还是空文件，器件 `Convert to PCB: yes` 但
+Footprint 为空），**没有打样**；请当设计参考看，不要直接投板。
 
 ## 一、这是什么
 
@@ -55,12 +58,43 @@ python3 <hermes_skills>/pcb-design-data-package/scripts/validate_design_package.
 仍待处理 / 待确认的见 `docs/02-待决与风险清单.md`。
 生成 `.eprj3` 的路线取舍见 `docs/03-决策-离线A与B.md`。
 
+## 三·补、已生成的 `.eprj3` 与网表回归（2026-12-30，走 B 路线离线源文本）
+
+```
+tools/gen_esch2.py      CSV → 原理图源文本（SYMBOL/DEVICE/COMPONENT 记录，不登录）
+tools/add_nets.js       给每个引脚挂「带网络名的出线」（lceda-pro invoke 的 code-file）
+tools/verify_netlist.py 编辑器导出的 Protel2 网表 vs CSV，逐网络比对（退出码=结论）
+eprj3/esp32p4-v2/       工程本体：两张原理图 + 空 PCB + panel
+eprj3/校验/             两份 Protel2 原始网表 + 校验结果
+```
+
+```bash
+# 复现（先生成源文本，再用 CLI 开工程跑 add_nets.js，最后校验）
+python3 tools/gen_esch2.py <空图页模板 P1.esch2> 数据终稿-v2/核心板-BOM-终稿-v2.csv \
+        数据终稿-v2/核心板-网表-终稿-v2.csv <工程>/sch/核心板/P1.esch2 核心板
+python3 tools/make_nets_args.py 数据终稿-v2/核心板-网表-终稿-v2.csv 核心板 > nets.json
+lceda-pro invoke --session $S --code-file tools/add_nets.js   --args "$(cat nets.json)"
+lceda-pro invoke --session $S --code-file tools/export_protel2.js --args '{"pageUuid":"<图页uuid>"}' > out.json
+python3 tools/verify_netlist.py 核心板-Protel2网表.txt 数据终稿-v2/核心板-网表-终稿-v2.csv
+```
+
+实测结果（见 `eprj3/校验/校验结果.txt`）：
+
+| 板 | 器件 | 网络 | 节点 | 与 CSV |
+|---|---|---|---|---|
+| 核心板 | 73 | 88 | 364 | 完全一致 88/88 |
+| 底板 | 90 | 116 | 445 | 完全一致 116/116 |
+
+坑（`Convert to PCB` 那道隐形门、两板位号重名撞 uuid、headless 需 Xvfb 等）都在 `docs/04`。
+
 ## 四、下一步（按顺序）
 
-1. 定路线 A/B（见 docs/03）→ 生成核心板 `.eprj3` → `format validate` 到 0 error
-2. 底板 `.eprj3`
-3. 8 个「改版回归」任务（换屏 / 换摄像头 / 换 4G / 换核心板 / 挪 DNP …）
-4. 打样（还没到这一步）
+1. ~~生成核心板 `.eprj3` / 底板 `.eprj3`~~ ✅ 2026-12-30 已完成并网表回归
+2. **封装**：器件目前 Footprint 为空 → 要么登录一次把库原子落盘（docs/03 的 C 路线），
+   要么用脚本生成 parametric 封装（焊盘尺寸必须人工复核）
+3. 导线整理：现在每脚只有 25 单位 stub（靠网络名连通），想直接布板要先排布
+4. 8 个「改版回归」任务（换屏 / 换摄像头 / 换 4G / 换核心板 / 挪 DNP …）
+5. 打样（还没到这一步）
 
 ## 五、存档约定（长期项目）
 

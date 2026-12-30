@@ -1,0 +1,3257 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+
+PARTTYPE
+U1
+DESCRIPTION
+Dual-core RISC-V + 32MB PSRAM
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+U1
+PCB Layer
+Default
+Symbol
+ESP32-P4NRW32X_U1
+Designator
+U1
+Unique ID
+gge71af3e
+Name
+Dual-core RISC-V + 32MB PSRAM
+Description
+Dual-core RISC-V + 32MB PSRAM
+Manufacturer Part
+ESP32-P4NRW32X
+Supplier Footprint
+QFN104 (10x10mm, 105-pad)
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+
+PARTTYPE
+U2
+DESCRIPTION
+2A Buck 3.3V->1.1~1.2V
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+U2
+PCB Layer
+Default
+Symbol
+TLV62569DDCR_U2
+Designator
+U2
+Unique ID
+ggea4201e
+Name
+2A Buck 3.3V->1.1~1.2V
+Description
+2A Buck 3.3V->1.1~1.2V
+Manufacturer Part
+TLV62569DDCR
+Supplier Footprint
+SOT-23-5
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+
+PARTTYPE
+U3
+DESCRIPTION
+32MB 3.3V NOR Flash
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+U3
+PCB Layer
+Default
+Symbol
+W25Q256JVFIQ_U3
+Designator
+U3
+Unique ID
+gge8b7d85
+Name
+32MB 3.3V NOR Flash
+Description
+32MB 3.3V NOR Flash
+Manufacturer Part
+W25Q256JVFIQ
+Supplier Footprint
+SOIC-8 (208mil)
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+
+PARTTYPE
+U4
+DESCRIPTION
+WiFi 6 + BLE (W.FL座)
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+U4
+PCB Layer
+Default
+Symbol
+ESP32-C6-MINI-1U_U4
+Designator
+U4
+Unique ID
+gge976692
+Name
+WiFi 6 + BLE (W.FL座)
+Description
+WiFi 6 + BLE (W.FL座)
+Manufacturer Part
+ESP32-C6-MINI-1U
+Supplier Footprint
+LGA-53
+
+*
+]
+[
+DESIGNATOR
+L1
+FOOTPRINT
+
+PARTTYPE
+L1
+DESCRIPTION
+2.2uH >=2A 屏蔽电感
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+L1
+PCB Layer
+Default
+Symbol
+2.2uH_L1
+Designator
+L1
+Unique ID
+gge5e1307
+Name
+2.2uH >=2A 屏蔽电感
+Description
+2.2uH >=2A 屏蔽电感
+Manufacturer Part
+2.2uH
+Supplier Footprint
+2520 (1008)
+
+*
+]
+[
+DESIGNATOR
+Y1
+FOOTPRINT
+
+PARTTYPE
+Y1
+DESCRIPTION
+40MHz +/-10ppm CL=8pF
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+Y1
+PCB Layer
+Default
+Symbol
+40MHz_Y1
+Designator
+Y1
+Unique ID
+gge2e258e
+Name
+40MHz +/-10ppm CL=8pF
+Description
+40MHz +/-10ppm CL=8pF
+Manufacturer Part
+40MHz
+Supplier Footprint
+SMD3225-4P
+
+*
+]
+[
+DESIGNATOR
+Y2
+FOOTPRINT
+
+PARTTYPE
+Y2
+DESCRIPTION
+32.768kHz +/-20ppm CL=12.5pF
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+Y2
+PCB Layer
+Default
+Symbol
+32.768kHz_Y2
+Designator
+Y2
+Unique ID
+gge2329fb
+Name
+32.768kHz +/-20ppm CL=12.5pF
+Description
+32.768kHz +/-20ppm CL=12.5pF
+Manufacturer Part
+32.768kHz
+Supplier Footprint
+SMD3215-2P
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+
+PARTTYPE
+J1
+DESCRIPTION
+50-pin BTB 公座 0.4mm
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+J1
+PCB Layer
+Default
+Symbol
+DF40C-50DP-0.4V(51)_J1
+Designator
+J1
+Unique ID
+gge86bf21
+Name
+50-pin BTB 公座 0.4mm
+Description
+50-pin BTB 公座 0.4mm
+Manufacturer Part
+DF40C-50DP-0.4V(51)
+Supplier Footprint
+SMD
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+
+PARTTYPE
+J2
+DESCRIPTION
+50-pin BTB 公座 0.4mm
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+J2
+PCB Layer
+Default
+Symbol
+DF40C-50DP-0.4V(51)_J2
+Designator
+J2
+Unique ID
+gge4819f8
+Name
+50-pin BTB 公座 0.4mm
+Description
+50-pin BTB 公座 0.4mm
+Manufacturer Part
+DF40C-50DP-0.4V(51)
+Supplier Footprint
+SMD
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+
+PARTTYPE
+SW1
+DESCRIPTION
+轻触按键(RESET)
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SW1
+PCB Layer
+Default
+Symbol
+TS-1187A_SW1
+Designator
+SW1
+Unique ID
+gge363648
+Name
+轻触按键(RESET)
+Description
+轻触按键(RESET)
+Manufacturer Part
+TS-1187A
+Supplier Footprint
+SMD 3x4mm
+
+*
+]
+[
+DESIGNATOR
+SW2
+FOOTPRINT
+
+PARTTYPE
+SW2
+DESCRIPTION
+轻触按键(BOOT)
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SW2
+PCB Layer
+Default
+Symbol
+TS-1187A_SW2
+Designator
+SW2
+Unique ID
+gge06ff8a
+Name
+轻触按键(BOOT)
+Description
+轻触按键(BOOT)
+Manufacturer Part
+TS-1187A
+Supplier Footprint
+SMD 3x4mm
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+
+PARTTYPE
+R1
+DESCRIPTION
+499K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R1
+PCB Layer
+Default
+Symbol
+499K_R1
+Designator
+R1
+Unique ID
+ggef9cc7f
+Name
+499K 1%
+Description
+499K 1%
+Manufacturer Part
+499K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+
+PARTTYPE
+R2
+DESCRIPTION
+499K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R2
+PCB Layer
+Default
+Symbol
+499K_R2
+Designator
+R2
+Unique ID
+ggee79dcf
+Name
+499K 1%
+Description
+499K 1%
+Manufacturer Part
+499K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+
+PARTTYPE
+R3
+DESCRIPTION
+0R 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R3
+PCB Layer
+Default
+Symbol
+0R_R3
+Designator
+R3
+Unique ID
+ggea865b3
+Name
+0R 1%
+Description
+0R 1%
+Manufacturer Part
+0R
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+
+PARTTYPE
+R4
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R4
+PCB Layer
+Default
+Symbol
+10K_R4
+Designator
+R4
+Unique ID
+gge5daee1
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+
+PARTTYPE
+R5
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R5
+PCB Layer
+Default
+Symbol
+10K_R5
+Designator
+R5
+Unique ID
+gged4f143
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R6
+FOOTPRINT
+
+PARTTYPE
+R6
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R6
+PCB Layer
+Default
+Symbol
+10K_R6
+Designator
+R6
+Unique ID
+ggea5b4e5
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R7
+FOOTPRINT
+
+PARTTYPE
+R7
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R7
+PCB Layer
+Default
+Symbol
+10K_R7
+Designator
+R7
+Unique ID
+ggec5746b
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+
+PARTTYPE
+R8
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R8
+PCB Layer
+Default
+Symbol
+51K_R8
+Designator
+R8
+Unique ID
+ggee1a193
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R9
+FOOTPRINT
+
+PARTTYPE
+R9
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R9
+PCB Layer
+Default
+Symbol
+51K_R9
+Designator
+R9
+Unique ID
+ggeb25b78
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R10
+FOOTPRINT
+
+PARTTYPE
+R10
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R10
+PCB Layer
+Default
+Symbol
+51K_R10
+Designator
+R10
+Unique ID
+ggefbfa17
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R11
+FOOTPRINT
+
+PARTTYPE
+R11
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R11
+PCB Layer
+Default
+Symbol
+51K_R11
+Designator
+R11
+Unique ID
+ggee02ab4
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R12
+FOOTPRINT
+
+PARTTYPE
+R12
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R12
+PCB Layer
+Default
+Symbol
+51K_R12
+Designator
+R12
+Unique ID
+gge772395
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R13
+FOOTPRINT
+
+PARTTYPE
+R13
+DESCRIPTION
+4.02K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R13
+PCB Layer
+Default
+Symbol
+4.02K_R13
+Designator
+R13
+Unique ID
+ggefc7897
+Name
+4.02K 1%
+Description
+4.02K 1%
+Manufacturer Part
+4.02K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R14
+FOOTPRINT
+
+PARTTYPE
+R14
+DESCRIPTION
+4.02K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R14
+PCB Layer
+Default
+Symbol
+4.02K_R14
+Designator
+R14
+Unique ID
+ggeaaed04
+Name
+4.02K 1%
+Description
+4.02K 1%
+Manufacturer Part
+4.02K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R15
+FOOTPRINT
+
+PARTTYPE
+R15
+DESCRIPTION
+0R 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R15
+PCB Layer
+Default
+Symbol
+0R_R15
+Designator
+R15
+Unique ID
+gged63317
+Name
+0R 1%
+Description
+0R 1%
+Manufacturer Part
+0R
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R16
+FOOTPRINT
+
+PARTTYPE
+R16
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R16
+PCB Layer
+Default
+Symbol
+10K_R16
+Designator
+R16
+Unique ID
+gge3e7c20
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R17
+FOOTPRINT
+
+PARTTYPE
+R17
+DESCRIPTION
+10K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R17
+PCB Layer
+Default
+Symbol
+10K_R17
+Designator
+R17
+Unique ID
+ggef88523
+Name
+10K 1%
+Description
+10K 1%
+Manufacturer Part
+10K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+R18
+FOOTPRINT
+
+PARTTYPE
+R18
+DESCRIPTION
+51K 1%
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+R18
+PCB Layer
+Default
+Symbol
+51K_R18
+Designator
+R18
+Unique ID
+gge21997a
+Name
+51K 1%
+Description
+51K 1%
+Manufacturer Part
+51K
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+
+PARTTYPE
+C1
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C1
+PCB Layer
+Default
+Symbol
+0.1uF_C1
+Designator
+C1
+Unique ID
+gge0ee978
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+
+PARTTYPE
+C2
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C2
+PCB Layer
+Default
+Symbol
+0.1uF_C2
+Designator
+C2
+Unique ID
+ggef5dac9
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+
+PARTTYPE
+C3
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C3
+PCB Layer
+Default
+Symbol
+0.1uF_C3
+Designator
+C3
+Unique ID
+gge0ec149
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+
+PARTTYPE
+C4
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C4
+PCB Layer
+Default
+Symbol
+0.1uF_C4
+Designator
+C4
+Unique ID
+gge08408a
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C5
+FOOTPRINT
+
+PARTTYPE
+C5
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C5
+PCB Layer
+Default
+Symbol
+0.1uF_C5
+Designator
+C5
+Unique ID
+gge189e49
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C6
+FOOTPRINT
+
+PARTTYPE
+C6
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C6
+PCB Layer
+Default
+Symbol
+0.1uF_C6
+Designator
+C6
+Unique ID
+gge091920
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C7
+FOOTPRINT
+
+PARTTYPE
+C7
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C7
+PCB Layer
+Default
+Symbol
+0.1uF_C7
+Designator
+C7
+Unique ID
+gge05542c
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C8
+FOOTPRINT
+
+PARTTYPE
+C8
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C8
+PCB Layer
+Default
+Symbol
+0.1uF_C8
+Designator
+C8
+Unique ID
+ggeb245ea
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C9
+FOOTPRINT
+
+PARTTYPE
+C9
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C9
+PCB Layer
+Default
+Symbol
+0.1uF_C9
+Designator
+C9
+Unique ID
+gge1bad96
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C10
+FOOTPRINT
+
+PARTTYPE
+C10
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C10
+PCB Layer
+Default
+Symbol
+0.1uF_C10
+Designator
+C10
+Unique ID
+gge1c7a99
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C11
+FOOTPRINT
+
+PARTTYPE
+C11
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C11
+PCB Layer
+Default
+Symbol
+0.1uF_C11
+Designator
+C11
+Unique ID
+ggeeaf9fd
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C12
+FOOTPRINT
+
+PARTTYPE
+C12
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C12
+PCB Layer
+Default
+Symbol
+0.1uF_C12
+Designator
+C12
+Unique ID
+ggef842f4
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C13
+FOOTPRINT
+
+PARTTYPE
+C13
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C13
+PCB Layer
+Default
+Symbol
+0.1uF_C13
+Designator
+C13
+Unique ID
+ggef64f3b
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C14
+FOOTPRINT
+
+PARTTYPE
+C14
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C14
+PCB Layer
+Default
+Symbol
+0.1uF_C14
+Designator
+C14
+Unique ID
+ggebfc878
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C15
+FOOTPRINT
+
+PARTTYPE
+C15
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C15
+PCB Layer
+Default
+Symbol
+0.1uF_C15
+Designator
+C15
+Unique ID
+ggee1f037
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C16
+FOOTPRINT
+
+PARTTYPE
+C16
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C16
+PCB Layer
+Default
+Symbol
+0.1uF_C16
+Designator
+C16
+Unique ID
+gge169aed
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C17
+FOOTPRINT
+
+PARTTYPE
+C17
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C17
+PCB Layer
+Default
+Symbol
+0.1uF_C17
+Designator
+C17
+Unique ID
+gge6909d7
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C18
+FOOTPRINT
+
+PARTTYPE
+C18
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C18
+PCB Layer
+Default
+Symbol
+0.1uF_C18
+Designator
+C18
+Unique ID
+gge6a0fec
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C19
+FOOTPRINT
+
+PARTTYPE
+C19
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C19
+PCB Layer
+Default
+Symbol
+0.1uF_C19
+Designator
+C19
+Unique ID
+ggea70b67
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C20
+FOOTPRINT
+
+PARTTYPE
+C20
+DESCRIPTION
+0.1uF 16V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C20
+PCB Layer
+Default
+Symbol
+0.1uF_C20
+Designator
+C20
+Unique ID
+gge429c60
+Name
+0.1uF 16V X5R
+Description
+0.1uF 16V X5R
+Manufacturer Part
+0.1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C25
+FOOTPRINT
+
+PARTTYPE
+C25
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C25
+PCB Layer
+Default
+Symbol
+1uF_C25
+Designator
+C25
+Unique ID
+gge2ce11b
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C26
+FOOTPRINT
+
+PARTTYPE
+C26
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C26
+PCB Layer
+Default
+Symbol
+1uF_C26
+Designator
+C26
+Unique ID
+ggebbd40a
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C27
+FOOTPRINT
+
+PARTTYPE
+C27
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C27
+PCB Layer
+Default
+Symbol
+1uF_C27
+Designator
+C27
+Unique ID
+ggef0fc15
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C28
+FOOTPRINT
+
+PARTTYPE
+C28
+DESCRIPTION
+10uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C28
+PCB Layer
+Default
+Symbol
+10uF_C28
+Designator
+C28
+Unique ID
+gge4f6bdb
+Name
+10uF 10V X5R
+Description
+10uF 10V X5R
+Manufacturer Part
+10uF
+Supplier Footprint
+0603
+
+*
+]
+[
+DESIGNATOR
+C29
+FOOTPRINT
+
+PARTTYPE
+C29
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C29
+PCB Layer
+Default
+Symbol
+1uF_C29
+Designator
+C29
+Unique ID
+ggea57b7e
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C30
+FOOTPRINT
+
+PARTTYPE
+C30
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C30
+PCB Layer
+Default
+Symbol
+1uF_C30
+Designator
+C30
+Unique ID
+ggece6fb6
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C31
+FOOTPRINT
+
+PARTTYPE
+C31
+DESCRIPTION
+1uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C31
+PCB Layer
+Default
+Symbol
+1uF_C31
+Designator
+C31
+Unique ID
+gge924869
+Name
+1uF 10V X5R
+Description
+1uF 10V X5R
+Manufacturer Part
+1uF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C32
+FOOTPRINT
+
+PARTTYPE
+C32
+DESCRIPTION
+10uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C32
+PCB Layer
+Default
+Symbol
+10uF_C32
+Designator
+C32
+Unique ID
+gge9a93b1
+Name
+10uF 10V X5R
+Description
+10uF 10V X5R
+Manufacturer Part
+10uF
+Supplier Footprint
+0603
+
+*
+]
+[
+DESIGNATOR
+C35
+FOOTPRINT
+
+PARTTYPE
+C35
+DESCRIPTION
+10uF 10V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C35
+PCB Layer
+Default
+Symbol
+10uF_C35
+Designator
+C35
+Unique ID
+gged14217
+Name
+10uF 10V X5R
+Description
+10uF 10V X5R
+Manufacturer Part
+10uF
+Supplier Footprint
+0603
+
+*
+]
+[
+DESIGNATOR
+C36
+FOOTPRINT
+
+PARTTYPE
+C36
+DESCRIPTION
+22uF 6.3V X5R
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C36
+PCB Layer
+Default
+Symbol
+22uF_C36
+Designator
+C36
+Unique ID
+gge800094
+Name
+22uF 6.3V X5R
+Description
+22uF 6.3V X5R
+Manufacturer Part
+22uF
+Supplier Footprint
+0603
+
+*
+]
+[
+DESIGNATOR
+C37
+FOOTPRINT
+
+PARTTYPE
+C37
+DESCRIPTION
+22pF 50V C0G
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C37
+PCB Layer
+Default
+Symbol
+22pF_C37
+Designator
+C37
+Unique ID
+gge3b2a6e
+Name
+22pF 50V C0G
+Description
+22pF 50V C0G
+Manufacturer Part
+22pF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C39
+FOOTPRINT
+
+PARTTYPE
+C39
+DESCRIPTION
+12pF 50V C0G
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C39
+PCB Layer
+Default
+Symbol
+12pF_C39
+Designator
+C39
+Unique ID
+ggeb9968a
+Name
+12pF 50V C0G
+Description
+12pF 50V C0G
+Manufacturer Part
+12pF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C40
+FOOTPRINT
+
+PARTTYPE
+C40
+DESCRIPTION
+12pF 50V C0G
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C40
+PCB Layer
+Default
+Symbol
+12pF_C40
+Designator
+C40
+Unique ID
+gge4c1b82
+Name
+12pF 50V C0G
+Description
+12pF 50V C0G
+Manufacturer Part
+12pF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C41
+FOOTPRINT
+
+PARTTYPE
+C41
+DESCRIPTION
+22pF 50V C0G
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C41
+PCB Layer
+Default
+Symbol
+22pF_C41
+Designator
+C41
+Unique ID
+gge94c415
+Name
+22pF 50V C0G
+Description
+22pF 50V C0G
+Manufacturer Part
+22pF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+C42
+FOOTPRINT
+
+PARTTYPE
+C42
+DESCRIPTION
+22pF 50V C0G
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+C42
+PCB Layer
+Default
+Symbol
+22pF_C42
+Designator
+C42
+Unique ID
+gge4a92e1
+Name
+22pF 50V C0G
+Description
+22pF 50V C0G
+Manufacturer Part
+22pF
+Supplier Footprint
+0402
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+
+PARTTYPE
+TP1
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP1
+PCB Layer
+Default
+Symbol
+TESTPAD_TP1
+Designator
+TP1
+Unique ID
+ggec55ea7
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+
+PARTTYPE
+TP2
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP2
+PCB Layer
+Default
+Symbol
+TESTPAD_TP2
+Designator
+TP2
+Unique ID
+gge7486a1
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+
+PARTTYPE
+TP3
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP3
+PCB Layer
+Default
+Symbol
+TESTPAD_TP3
+Designator
+TP3
+Unique ID
+gge0827a1
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP4
+FOOTPRINT
+
+PARTTYPE
+TP4
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP4
+PCB Layer
+Default
+Symbol
+TESTPAD_TP4
+Designator
+TP4
+Unique ID
+ggeb61d70
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP5
+FOOTPRINT
+
+PARTTYPE
+TP5
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP5
+PCB Layer
+Default
+Symbol
+TESTPAD_TP5
+Designator
+TP5
+Unique ID
+gge661e23
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP6
+FOOTPRINT
+
+PARTTYPE
+TP6
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP6
+PCB Layer
+Default
+Symbol
+TESTPAD_TP6
+Designator
+TP6
+Unique ID
+ggeef64f9
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP7
+FOOTPRINT
+
+PARTTYPE
+TP7
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP7
+PCB Layer
+Default
+Symbol
+TESTPAD_TP7
+Designator
+TP7
+Unique ID
+gge1c8d6e
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP8
+FOOTPRINT
+
+PARTTYPE
+TP8
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP8
+PCB Layer
+Default
+Symbol
+TESTPAD_TP8
+Designator
+TP8
+Unique ID
+gge7bf223
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+[
+DESIGNATOR
+TP9
+FOOTPRINT
+
+PARTTYPE
+TP9
+DESCRIPTION
+1.0mm 焊盘
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP9
+PCB Layer
+Default
+Symbol
+TESTPAD_TP9
+Designator
+TP9
+Unique ID
+gge88f463
+Name
+1.0mm 焊盘
+Description
+1.0mm 焊盘
+Manufacturer Part
+TESTPAD
+Supplier Footprint
+PAD
+
+*
+]
+(
+XTAL_32K_P 
+U1-1 U1-1 Passive 
+Y2-1 Y2-1 Passive 
+C42-1 C42-1 Passive 
+)
+(
+CAM_SDA 
+U1-4 U1-4 Passive 
+J2-1 J2-1 Passive 
+)
+(
+CAM_SCL 
+U1-5 U1-5 Passive 
+J2-2 J2-2 Passive 
+)
+(
+CAM_RST 
+U1-6 U1-6 Passive 
+J2-3 J2-3 Passive 
+)
+(
+CAM_IO1 
+U1-7 U1-7 Passive 
+J2-4 J2-4 Passive 
+)
+(
+KEY_ON 
+U1-8 U1-8 Passive 
+J2-14 J2-14 Passive 
+)
+(
+3V3 
+U1-9 U1-9 Passive 
+U1-21 U1-21 Passive 
+U1-51 U1-51 Passive 
+U1-62 U1-62 Passive 
+U1-75 U1-75 Passive 
+U1-77 U1-77 Passive 
+U1-85 U1-85 Passive 
+U1-96 U1-96 Passive 
+U1-101 U1-101 Passive 
+U1-102 U1-102 Passive 
+U2-4 U2-4 Passive 
+U4-3 U4-3 Passive 
+J1-26 J1-26 Passive 
+J1-27 J1-27 Passive 
+J1-28 J1-28 Passive 
+J1-29 J1-29 Passive 
+J1-30 J1-30 Passive 
+J1-31 J1-31 Passive 
+J2-27 J2-27 Passive 
+J2-28 J2-28 Passive 
+R4-2 R4-2 Passive 
+R5-2 R5-2 Passive 
+R6-2 R6-2 Passive 
+R7-2 R7-2 Passive 
+R8-2 R8-2 Passive 
+R9-2 R9-2 Passive 
+R10-2 R10-2 Passive 
+R11-2 R11-2 Passive 
+R12-2 R12-2 Passive 
+R17-2 R17-2 Passive 
+R18-2 R18-2 Passive 
+C1-1 C1-1 Passive 
+C2-1 C2-1 Passive 
+C3-1 C3-1 Passive 
+C4-1 C4-1 Passive 
+C5-1 C5-1 Passive 
+C6-1 C6-1 Passive 
+C7-1 C7-1 Passive 
+C8-1 C8-1 Passive 
+C9-1 C9-1 Passive 
+C10-1 C10-1 Passive 
+C20-1 C20-1 Passive 
+C32-1 C32-1 Passive 
+C35-1 C35-1 Passive 
+TP1-1 TP1-1 Passive 
+)
+(
+LCD_SCK 
+U1-10 U1-10 Passive 
+J2-5 J2-5 Passive 
+)
+(
+LCD_MOSI 
+U1-11 U1-11 Passive 
+J2-6 J2-6 Passive 
+)
+(
+LCD_CS 
+U1-12 U1-12 Passive 
+J2-7 J2-7 Passive 
+)
+(
+LCD_DC 
+U1-13 U1-13 Passive 
+J2-8 J2-8 Passive 
+)
+(
+LCD_RST 
+U1-14 U1-14 Passive 
+J2-9 J2-9 Passive 
+)
+(
+LCD_TE 
+U1-15 U1-15 Passive 
+J2-10 J2-10 Passive 
+)
+(
+SYS_I2C_SDA 
+U1-16 U1-16 Passive 
+J2-11 J2-11 Passive 
+)
+(
+SYS_I2C_SCL 
+U1-17 U1-17 Passive 
+J2-12 J2-12 Passive 
+)
+(
+KEY_INT 
+U1-18 U1-18 Passive 
+J2-13 J2-13 Passive 
+)
+(
+I2S_BCLK 
+U1-20 U1-20 Passive 
+J2-15 J2-15 Passive 
+)
+(
+I2S_LRCK 
+U1-22 U1-22 Passive 
+J2-16 J2-16 Passive 
+)
+(
+I2S_DOUT 
+U1-23 U1-23 Passive 
+J2-17 J2-17 Passive 
+)
+(
+BAT_ADC 
+U1-24 U1-24 Passive 
+J2-20 J2-20 Passive 
+)
+(
+CHG_STAT 
+U1-25 U1-25 Passive 
+J2-21 J2-21 Passive 
+)
+(
+VDD_HP 
+U1-26 U1-26 Passive 
+U1-54 U1-54 Passive 
+U1-76 U1-76 Passive 
+U1-91 U1-91 Passive 
+L1-2 L1-2 Passive 
+R1-1 R1-1 Passive 
+C11-1 C11-1 Passive 
+C12-1 C12-1 Passive 
+C13-1 C13-1 Passive 
+C14-1 C14-1 Passive 
+C36-1 C36-1 Passive 
+C37-1 C37-1 Passive 
+TP2-1 TP2-1 Passive 
+)
+(
+FLASH_CS 
+U1-27 U1-27 Passive 
+U3-1 U3-1 Passive 
+R16-1 R16-1 Passive 
+)
+(
+FLASH_Q 
+U1-28 U1-28 Passive 
+U3-2 U3-2 Passive 
+)
+(
+FLASH_WP 
+U1-29 U1-29 Passive 
+U3-3 U3-3 Passive 
+)
+(
+VDDO_FLASH 
+U1-30 U1-30 Passive 
+U1-71 U1-71 Passive 
+U3-8 U3-8 Passive 
+R16-2 R16-2 Passive 
+C15-1 C15-1 Passive 
+C19-1 C19-1 Passive 
+C25-1 C25-1 Passive 
+)
+(
+FLASH_HOLD 
+U1-31 U1-31 Passive 
+U3-7 U3-7 Passive 
+)
+(
+FLASH_CK 
+U1-32 U1-32 Passive 
+U3-6 U3-6 Passive 
+)
+(
+FLASH_D 
+U1-33 U1-33 Passive 
+U3-5 U3-5 Passive 
+)
+(
+DSI_REXT 
+U1-34 U1-34 Passive 
+R14-1 R14-1 Passive 
+)
+(
+DSI_D1P 
+U1-35 U1-35 Passive 
+J1-15 J1-15 Passive 
+)
+(
+DSI_D1N 
+U1-36 U1-36 Passive 
+J1-14 J1-14 Passive 
+)
+(
+DSI_CLKN 
+U1-37 U1-37 Passive 
+J1-17 J1-17 Passive 
+)
+(
+DSI_CLKP 
+U1-38 U1-38 Passive 
+J1-18 J1-18 Passive 
+)
+(
+DSI_D0P 
+U1-39 U1-39 Passive 
+J1-12 J1-12 Passive 
+)
+(
+DSI_D0N 
+U1-40 U1-40 Passive 
+J1-11 J1-11 Passive 
+)
+(
+VDDO_3 
+U1-41 U1-41 Passive 
+U1-73 U1-73 Passive 
+C16-1 C16-1 Passive 
+C27-1 C27-1 Passive 
+C28-1 C28-1 Passive 
+)
+(
+CSI_D0N 
+U1-42 U1-42 Passive 
+J1-2 J1-2 Passive 
+)
+(
+CSI_D0P 
+U1-43 U1-43 Passive 
+J1-3 J1-3 Passive 
+)
+(
+CSI_CLKP 
+U1-44 U1-44 Passive 
+J1-9 J1-9 Passive 
+)
+(
+CSI_CLKN 
+U1-45 U1-45 Passive 
+J1-8 J1-8 Passive 
+)
+(
+CSI_D1N 
+U1-46 U1-46 Passive 
+J1-5 J1-5 Passive 
+)
+(
+CSI_D1P 
+U1-47 U1-47 Passive 
+J1-6 J1-6 Passive 
+)
+(
+CSI_REXT 
+U1-48 U1-48 Passive 
+R13-1 R13-1 Passive 
+)
+(
+USB_HS_N 
+U1-49 U1-49 Passive 
+J1-20 J1-20 Passive 
+)
+(
+USB_HS_P 
+U1-50 U1-50 Passive 
+J1-21 J1-21 Passive 
+)
+(
+USB_FS_N 
+U1-52 U1-52 Passive 
+J1-23 J1-23 Passive 
+)
+(
+USB_FS_P 
+U1-53 U1-53 Passive 
+J1-24 J1-24 Passive 
+)
+(
+I2S_MCLK 
+U1-55 U1-55 Passive 
+J2-19 J2-19 Passive 
+)
+(
+I2S_DIN 
+U1-56 U1-56 Passive 
+J2-18 J2-18 Passive 
+)
+(
+PWR_EN 
+U1-57 U1-57 Passive 
+J2-22 J2-22 Passive 
+)
+(
+4G_PWRKEY_CTRL 
+U1-58 U1-58 Passive 
+J2-23 J2-23 Passive 
+)
+(
+VDDO_PSRAM 
+U1-59 U1-59 Passive 
+U1-67 U1-67 Passive 
+U1-72 U1-72 Passive 
+C17-1 C17-1 Passive 
+C18-1 C18-1 Passive 
+C26-1 C26-1 Passive 
+)
+(
+4G_RESET_CTRL 
+U1-60 U1-60 Passive 
+J2-24 J2-24 Passive 
+)
+(
+4G_STATUS 
+U1-61 U1-61 Passive 
+J2-25 J2-25 Passive 
+)
+(
+C6_CHIP_PU 
+U1-63 U1-63 Passive 
+U4-8 U4-8 Passive 
+R7-1 R7-1 Passive 
+C31-1 C31-1 Passive 
+TP5-1 TP5-1 Passive 
+)
+(
+SPARE_GPIO0 
+U1-64 U1-64 Passive 
+J2-26 J2-26 Passive 
+)
+(
+BOOT_GPIO35 
+U1-66 U1-66 Passive 
+SW2-1 SW2-1 Passive 
+R5-1 R5-1 Passive 
+)
+(
+BOOT_GPIO36 
+U1-68 U1-68 Passive 
+R6-1 R6-1 Passive 
+)
+(
+UART0_TXD 
+U1-69 U1-69 Passive 
+TP3-1 TP3-1 Passive 
+)
+(
+UART0_RXD 
+U1-70 U1-70 Passive 
+TP4-1 TP4-1 Passive 
+)
+(
+VDDO_4 
+U1-74 U1-74 Passive 
+C29-1 C29-1 Passive 
+)
+(
+DCDC_FB 
+U1-78 U1-78 Passive 
+R15-1 R15-1 Passive 
+)
+(
+DCDC_EN 
+U1-79 U1-79 Passive 
+R3-1 R3-1 Passive 
+)
+(
+C6_SDIO_D0 
+U1-80 U1-80 Passive 
+U4-26 U4-26 Passive 
+R8-1 R8-1 Passive 
+)
+(
+C6_SDIO_D1 
+U1-81 U1-81 Passive 
+U4-27 U4-27 Passive 
+R9-1 R9-1 Passive 
+)
+(
+C6_SDIO_D2 
+U1-82 U1-82 Passive 
+U4-28 U4-28 Passive 
+R10-1 R10-1 Passive 
+)
+(
+C6_SDIO_D3 
+U1-83 U1-83 Passive 
+U4-29 U4-29 Passive 
+R11-1 R11-1 Passive 
+)
+(
+C6_SDIO_CLK 
+U1-84 U1-84 Passive 
+U4-25 U4-25 Passive 
+R18-1 R18-1 Passive 
+)
+(
+C6_SDIO_CMD 
+U1-86 U1-86 Passive 
+U4-24 U4-24 Passive 
+R12-1 R12-1 Passive 
+)
+(
+XTAL_40M_N 
+U1-99 U1-99 Passive 
+Y1-3 Y1-3 Passive 
+C40-1 C40-1 Passive 
+)
+(
+XTAL_40M_P 
+U1-100 U1-100 Passive 
+Y1-1 Y1-1 Passive 
+C39-1 C39-1 Passive 
+)
+(
+CHIP_PU 
+U1-103 U1-103 Passive 
+SW1-1 SW1-1 Passive 
+R4-1 R4-1 Passive 
+C30-1 C30-1 Passive 
+)
+(
+XTAL_32K_N 
+U1-104 U1-104 Passive 
+Y2-2 Y2-2 Passive 
+C41-1 C41-1 Passive 
+)
+(
+GND 
+U1-105 U1-105 Passive 
+U2-2 U2-2 Passive 
+U3-4 U3-4 Passive 
+U4-1 U4-1 Passive 
+U4-2 U4-2 Passive 
+U4-11 U4-11 Passive 
+U4-36 U4-36 Passive 
+U4-37 U4-37 Passive 
+U4-38 U4-38 Passive 
+U4-39 U4-39 Passive 
+U4-40 U4-40 Passive 
+U4-41 U4-41 Passive 
+U4-42 U4-42 Passive 
+U4-43 U4-43 Passive 
+U4-44 U4-44 Passive 
+U4-45 U4-45 Passive 
+U4-46 U4-46 Passive 
+U4-47 U4-47 Passive 
+U4-48 U4-48 Passive 
+U4-49 U4-49 Passive 
+U4-50 U4-50 Passive 
+U4-51 U4-51 Passive 
+U4-52 U4-52 Passive 
+U4-53 U4-53 Passive 
+Y1-2 Y1-2 Passive 
+Y1-4 Y1-4 Passive 
+J1-1 J1-1 Passive 
+J1-4 J1-4 Passive 
+J1-7 J1-7 Passive 
+J1-10 J1-10 Passive 
+J1-13 J1-13 Passive 
+J1-16 J1-16 Passive 
+J1-19 J1-19 Passive 
+J1-22 J1-22 Passive 
+J1-25 J1-25 Passive 
+J1-32 J1-32 Passive 
+J1-33 J1-33 Passive 
+J1-34 J1-34 Passive 
+J1-35 J1-35 Passive 
+J1-36 J1-36 Passive 
+J1-37 J1-37 Passive 
+J1-38 J1-38 Passive 
+J1-39 J1-39 Passive 
+J1-40 J1-40 Passive 
+J1-41 J1-41 Passive 
+J1-42 J1-42 Passive 
+J1-43 J1-43 Passive 
+J1-44 J1-44 Passive 
+J1-45 J1-45 Passive 
+J1-46 J1-46 Passive 
+J1-47 J1-47 Passive 
+J1-48 J1-48 Passive 
+J2-29 J2-29 Passive 
+J2-30 J2-30 Passive 
+J2-31 J2-31 Passive 
+J2-32 J2-32 Passive 
+J2-33 J2-33 Passive 
+J2-34 J2-34 Passive 
+J2-35 J2-35 Passive 
+J2-36 J2-36 Passive 
+J2-37 J2-37 Passive 
+J2-38 J2-38 Passive 
+J2-39 J2-39 Passive 
+J2-40 J2-40 Passive 
+J2-41 J2-41 Passive 
+J2-42 J2-42 Passive 
+J2-43 J2-43 Passive 
+J2-44 J2-44 Passive 
+J2-45 J2-45 Passive 
+J2-46 J2-46 Passive 
+SW1-2 SW1-2 Passive 
+SW2-2 SW2-2 Passive 
+R2-2 R2-2 Passive 
+R13-2 R13-2 Passive 
+R14-2 R14-2 Passive 
+C1-2 C1-2 Passive 
+C2-2 C2-2 Passive 
+C3-2 C3-2 Passive 
+C4-2 C4-2 Passive 
+C5-2 C5-2 Passive 
+C6-2 C6-2 Passive 
+C7-2 C7-2 Passive 
+C8-2 C8-2 Passive 
+C9-2 C9-2 Passive 
+C10-2 C10-2 Passive 
+C11-2 C11-2 Passive 
+C12-2 C12-2 Passive 
+C13-2 C13-2 Passive 
+C14-2 C14-2 Passive 
+C15-2 C15-2 Passive 
+C16-2 C16-2 Passive 
+C17-2 C17-2 Passive 
+C18-2 C18-2 Passive 
+C19-2 C19-2 Passive 
+C20-2 C20-2 Passive 
+C25-2 C25-2 Passive 
+C26-2 C26-2 Passive 
+C27-2 C27-2 Passive 
+C28-2 C28-2 Passive 
+C29-2 C29-2 Passive 
+C30-2 C30-2 Passive 
+C31-2 C31-2 Passive 
+C32-2 C32-2 Passive 
+C35-2 C35-2 Passive 
+C36-2 C36-2 Passive 
+C39-2 C39-2 Passive 
+C40-2 C40-2 Passive 
+C41-2 C41-2 Passive 
+C42-2 C42-2 Passive 
+TP9-1 TP9-1 Passive 
+)
+(
+DCDC_EN_IN 
+U2-1 U2-1 Passive 
+R3-2 R3-2 Passive 
+)
+(
+DCDC_SW 
+U2-3 U2-3 Passive 
+L1-1 L1-1 Passive 
+)
+(
+DCDC_FB_IN 
+U2-5 U2-5 Passive 
+R1-2 R1-2 Passive 
+R2-1 R2-1 Passive 
+R15-2 R15-2 Passive 
+C37-2 C37-2 Passive 
+)
+(
+C6_IO8 
+U4-22 U4-22 Passive 
+R17-1 R17-1 Passive 
+)
+(
+C6_IO9 
+U4-23 U4-23 Passive 
+TP6-1 TP6-1 Passive 
+)
+(
+C6_RXD0 
+U4-30 U4-30 Passive 
+TP7-1 TP7-1 Passive 
+)
+(
+C6_TXD0 
+U4-31 U4-31 Passive 
+TP8-1 TP8-1 Passive 
+)
+(
+NC_J1_49 
+J1-49 J1-49 Passive 
+)
+(
+NC_J1_50 
+J1-50 J1-50 Passive 
+)
+(
+NC_J2_47 
+J2-47 J2-47 Passive 
+)
+(
+NC_J2_48 
+J2-48 J2-48 Passive 
+)
+(
+NC_J2_49 
+J2-49 J2-49 Passive 
+)
+(
+NC_J2_50 
+J2-50 J2-50 Passive 
+)
