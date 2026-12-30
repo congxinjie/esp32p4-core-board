@@ -74,10 +74,10 @@ def parse_ohms(spec: str):
 
 def main():
     base = Path(sys.argv[1] if len(sys.argv) > 1 else "数据终稿-v3.2")
-    core_net_p = find_file(base, ["核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
-    core_bom_p = find_file(base, ["核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
-    car_net_p = find_file(base, ["底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
-    car_bom_p = find_file(base, ["底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
+    core_net_p = find_file(base, ["核心板-终稿-v3.3-网表.csv", "核心板-终稿-v3.2-网表.csv", "核心板-终稿-v3.1-网表.csv"])
+    core_bom_p = find_file(base, ["核心板-终稿-v3.3-BOM.csv", "核心板-终稿-v3.2-BOM.csv", "核心板-终稿-v3.1-BOM.csv"])
+    car_net_p = find_file(base, ["底板-终稿-v3.3-网表.csv", "底板-终稿-v3.2-网表.csv", "底板-终稿-v3.1-网表.csv"])
+    car_bom_p = find_file(base, ["底板-终稿-v3.3-BOM.csv", "底板-终稿-v3.2-BOM.csv", "底板-终稿-v3.1-BOM.csv"])
 
     core = load_net(core_net_p)
     car = load_net(car_net_p)
@@ -165,18 +165,21 @@ def main():
     # ====================================================================
     # C. 底板充电(BQ25606) / 电源树 / 4G 射频硬门禁 (H1~H8)
     # ====================================================================
-    # H1(按 datasheet 修正): D+/D- 允许「悬空」或「本地短接」，绝不能接 USB_FS/D±/GND
-    #   bq25606 datasheet Table 9-2 + 8.5 节：unknown 适配器 → IINDPM 由 ILIM 电阻决定(478A·Ω)；
-    #   本地短接成 DCP → IINDPM 固定 2.4A、ILIM 电阻失效。
+    # H1(按 bq25606 datasheet 修正，第 4 次改回):
+    #   Table 9-2 / 8.5 节：unknown 适配器 → IINDPM 由 ILIM 电阻决定(K_ILIM=478A·Ω)；
+    #   本地短接成 DCP → IINDPM 固定 2.4A、ILIM 电阻失效。故「悬空」是合法首选，短接只算注意。
+    #   唯一硬红线：绝不能挂到 USB_FS_P/N 或 GND。
     dp_net = netof(car, "U12", "3")
     dm_net = netof(car, "U12", "4")
-    forbidden = {"USB_FS_P", "USB_FS_N", "USB_DP", "USB_DM", "GND"}
-    if dp_net in forbidden or dm_net in forbidden:
+    _forbid = {"USB_FS_P", "USB_FS_N", "USB_DP", "USB_DM", "GND"}
+    if dp_net in _forbid or dm_net in _forbid:
         check("❌", "H1-BQ-DPDM", f"BQ25606 D+(3)={dp_net}, D-(4)={dm_net} —— 严禁接 USB_FS/D±/GND")
     elif dp_net is None and dm_net is None:
-        check("✅", "H1-BQ-DPDM", "BQ25606 D+(3)/D-(4) 悬空 → unknown 适配器 → IINDPM 由 ILIM(R31) 决定（Table 9-2）")
+        check("✅", "H1-BQ-DPDM",
+              "BQ25606 D+(3)/D-(4) 悬空 → 判 unknown 适配器 → IINDPM 由 ILIM(R31) 决定（datasheet Table 9-2）")
     elif dp_net == dm_net:
-        check("⚠️", "H1-BQ-DPDM", f"BQ25606 D+/D- 本地短接成 {dp_net} → 强制 DCP → IINDPM 固定 2.4A、ILIM(R31) 失效")
+        check("⚠️", "H1-BQ-DPDM",
+              f"BQ25606 D+/D- 本地短接成 {dp_net} → 强制 DCP → IINDPM 固定 2.4A、ILIM(R31) 失效")
     else:
         check("⚠️", "H1-BQ-DPDM", f"BQ25606 D+={dp_net}, D-={dm_net} 各接别的网络，需人工确认")
 
@@ -304,6 +307,17 @@ def main():
               f"4G_RI 已通到核心板 U1-2 与底板 TP16({sorted(car['4G_RI'])})；核对 air780e_hw.pdf 后重跑 make_v32.py --air780e-ri-pin <脚号>")
     else:
         check("⚠️", "O2-4G-RI", "未预留 4G_RI 深度休眠唤醒通道（建议经 J2-47 接核心板 LP-GPIO2）")
+
+
+    # H9: QFN 散热焊盘 (U6-EP/25, U7-EP/21) 与 SIM 卡座壳体脚 (J3-EH1..4) 必须接 GND
+    u6_ep_ok = (netof(car, "U6", "EP") == "GND" or netof(car, "U6", "25") == "GND")
+    u7_ep_ok = (netof(car, "U7", "EP") == "GND" or netof(car, "U7", "21") == "GND")
+    j3_eh_pins = [p for p in ("EH1", "EH2", "EH3", "EH4") if netof(car, "J3", p) == "GND"]
+    j3_eh_ok = (len(j3_eh_pins) == 4)
+    check("✅" if (u6_ep_ok and u7_ep_ok) else "❌", "H9-QFN-EP",
+          f"底板 QFN 散热焊盘接 GND：U6-EP(25)={'OK' if u6_ep_ok else '缺失'}, U7-EP(21)={'OK' if u7_ep_ok else '缺失'}")
+    check("✅" if j3_eh_ok else "❌", "H9-J3-EH",
+          f"NANO-SIM J3 四个壳体脚接 GND：已接={j3_eh_pins}（需 EH1~EH4 全部接 GND）")
 
     check("⚠️", "MAN-H6-BACKFEED", "固件红线：开启/关闭 PWR_EN(3V3_PERIPH) 前，所有 J5/J6/J7 关联 GPIO 必须置低或高阻防倒灌")
     check("⚠️", "MAN-DF40C-3D", "投板前必做：DF40C-50 公母座 STEP 3D 虚拟合装，实测 Pin1↔Pin1 对齐且无 2.5mm 开关顶高干涉")

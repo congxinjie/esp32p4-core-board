@@ -45,10 +45,12 @@ def main():
         mp[(r["位号"], r["我们的脚标识"])] = (r["库符号脚号"], r["库引脚名"], r["库型号"], r["方式"])
 
     ok = True
-    for board, f in (("底板", "底板-终稿-v3.2-网表.csv"), ("核心板", "核心板-终稿-v3.2-网表.csv")):
-        p = BASE / f
-        if not p.exists():
+    for board in ("底板", "核心板"):
+        cand = sorted(BASE.glob("%s-终稿-v*-网表.csv" % board))
+        if not cand:
             continue
+        p = cand[-1]
+        print("  (读 %s)" % p.name)
         nets = load_nets(p)
         toks = collections.OrderedDict()
         for n, v in nets.items():
