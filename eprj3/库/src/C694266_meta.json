@@ -1,0 +1,30 @@
+{
+ "name": "C1005C0G1H120JT000F",
+ "fpName": "",
+ "symUuid": "a992b899ceac49c9b264fdff7dd6253e",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "12pF ±5% 50V",
+  "Supplier Part": "C694266",
+  "Manufacturer": "TDK",
+  "Manufacturer Part": "C1005C0G1H120JT000F",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/C1005C0G1H120JT000F/727365.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "a992b899ceac49c9b264fdff7dd6253e",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "12pF",
+  "Tolerance": "±5%",
+  "Voltage Rating": "50V",
+  "Temperature Coefficient": "C0G",
+  "Name": "={Value}"
+ },
+ "description": "容值:12pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+}

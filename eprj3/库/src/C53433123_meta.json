@@ -1,0 +1,32 @@
+{
+ "name": "U.FL-IPEX-1",
+ "fpName": "",
+ "symUuid": "eb797f41c9e84ca6afd213b0f364ba0b",
+ "fpUuid": "db0032ff16434160a7442702da98c0d8",
+ "otherProperty": {
+  "LCSC Part Name": "内针 IPEX",
+  "Supplier Part": "C53433123",
+  "Manufacturer": "XUNPU(讯普)",
+  "Manufacturer Part": "U.FL-IPEX-1",
+  "Supplier Footprint": "SMD",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/U.FL-IPEX-1/56574286.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "eb797f41c9e84ca6afd213b0f364ba0b",
+  "Designator": "RF?",
+  "Footprint": "db0032ff16434160a7442702da98c0d8",
+  "Connector Type": "板端",
+  "Interface": "内针",
+  "Number of Ports": "1",
+  "Interface Diameter": "2mm",
+  "Interface Length/Height": "1.25mm",
+  "Value": "6GHz",
+  "RF Series": "IPEX",
+  "Impedance": "50Ω",
+  "Operating Temperature Range": "-40℃~+85℃",
+  "Name": "={Value}"
+ },
+ "description": "连接器类型:板端;接口类型:内针;端口数量:1;接口直径:2mm;接口长度/高度:1.25mm;频率:6GHz;射频系列:IPEX;阻抗:50Ω;工作温度:-40℃~+85℃;"
+}

@@ -1,0 +1,32 @@
+{
+ "name": "PNLS4020-1R5M 1.5UH",
+ "fpName": "",
+ "symUuid": "bfa1d4a1680242c08426569a8d32de08",
+ "fpUuid": "e416cde2947e4d1fa6c46392108bf627",
+ "otherProperty": {
+  "LCSC Part Name": "1.5uH ±20% 4.45A –40℃~+125℃",
+  "Supplier Part": "C2997614",
+  "Manufacturer": "DMBJ(振宝佳)",
+  "Manufacturer Part": "PNLS4020-1R5M 1.5UH",
+  "Supplier Footprint": "SMD,4x4mm",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/PNLS4020-1R5M%25201.5UH/3469196.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "bfa1d4a1680242c08426569a8d32de08",
+  "Designator": "L?",
+  "Footprint": "e416cde2947e4d1fa6c46392108bf627",
+  "3D Model": "44b3225328ea4d489abd13db69ca4b5f",
+  "3D Model Title": "IND-SMD_L4.0-W4.0_PNLS4020",
+  "3D Model Transform": "157.48,157.48,0,0,0,0,0,0,0",
+  "Value": "1.5uH",
+  "Tolerance": "±20%",
+  "Current Rating": "4.45A",
+  "Current - Saturation(Isat)": "4.45A",
+  "DC Resistance(DCR)": "50mΩ",
+  "Type": "磁胶屏蔽电感",
+  "Name": "={Value}"
+ },
+ "description": "电感值:1.5uH;精度:±20%;额定电流:4.45A;饱和电流(Isat):4.45A;类型:磁胶屏蔽电感;"
+}

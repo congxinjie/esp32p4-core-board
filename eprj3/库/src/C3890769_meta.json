@@ -1,0 +1,30 @@
+{
+ "name": "C1608X5R1C105K080AA",
+ "fpName": "",
+ "symUuid": "5d0bc0335f794d589d31bc47f0ff50ef",
+ "fpUuid": "76d6c29a47804db487f8a92b2621751b",
+ "otherProperty": {
+  "LCSC Part Name": "1uF ±10% 16V",
+  "Supplier Part": "C3890769",
+  "Manufacturer": "TDK",
+  "Manufacturer Part": "C1608X5R1C105K080AA",
+  "Supplier Footprint": "0603",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230606/A83975C7E70EF5AFCD4A17254ABD78F2.pdf",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "5d0bc0335f794d589d31bc47f0ff50ef",
+  "Designator": "C?",
+  "Footprint": "76d6c29a47804db487f8a92b2621751b",
+  "3D Model": "ac125912035d415993ca9572d50418b1",
+  "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+  "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+  "Value": "1uF",
+  "Tolerance": "±10%",
+  "Voltage Rated": "16V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:1uF;精度:±10%;额定电压:16V;材质(温度系数):X5R;"
+}

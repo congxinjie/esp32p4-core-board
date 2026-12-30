@@ -1,0 +1,30 @@
+{
+ "name": "TCC0603X5R226M160CTR",
+ "fpName": "",
+ "symUuid": "ed552a9516ea44578c2188b086a7711a",
+ "fpUuid": "76d6c29a47804db487f8a92b2621751b",
+ "otherProperty": {
+  "LCSC Part Name": "22uF ±20% 16V",
+  "Supplier Part": "C54934777",
+  "Manufacturer": "CCTC(三环)",
+  "Manufacturer Part": "TCC0603X5R226M160CTR",
+  "Supplier Footprint": "0603",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/TCC0603X5R226M160CTR/58488695.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "ed552a9516ea44578c2188b086a7711a",
+  "Designator": "C?",
+  "Footprint": "76d6c29a47804db487f8a92b2621751b",
+  "3D Model": "ac125912035d415993ca9572d50418b1",
+  "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+  "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+  "Value": "22uF",
+  "Tolerance": "±20%",
+  "Voltage Rating": "16V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:22uF;精度:±20%;额定电压:16V;温度系数:X5R;"
+}

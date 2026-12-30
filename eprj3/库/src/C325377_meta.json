@@ -1,0 +1,33 @@
+{
+ "name": "RMC 0402 0R N",
+ "fpName": "",
+ "symUuid": "669fc3071f1d486e8e60a9859442b87e",
+ "fpUuid": "df9dfd54cabd403f88cae9927dcd418d",
+ "otherProperty": {
+  "LCSC Part Name": "0Ω ±1%",
+  "Supplier Part": "C325377",
+  "Manufacturer": "Tyohm(幸亚电阻)",
+  "Manufacturer Part": "RMC 0402 0R N",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/RMC%25200402%25200R%2520N/305682.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "669fc3071f1d486e8e60a9859442b87e",
+  "Designator": "R?",
+  "Footprint": "df9dfd54cabd403f88cae9927dcd418d",
+  "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+  "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Type": "厚膜电阻",
+  "Value": "0Ω",
+  "Tolerance": "±1%",
+  "Power(Watts)": "62.5mW",
+  "Voltage-Supply(Max)": "50V",
+  "Temperature Coefficient": "±400ppm/℃",
+  "Operating Temperature": "-55℃~+155℃",
+  "Name": "={Value}"
+ },
+ "description": "电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±400ppm/℃;"
+}

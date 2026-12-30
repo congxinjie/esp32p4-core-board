@@ -1,0 +1,33 @@
+{
+ "name": "CKCSA252012-2.2uH/N",
+ "fpName": "",
+ "symUuid": "03a1eb3a2bb6401481fb91836724bbcd",
+ "fpUuid": "34f7c422bcec42169c0c88210b872447",
+ "otherProperty": {
+  "LCSC Part Name": "2.2uH ±30% 2.6A",
+  "Supplier Part": "C5125972",
+  "Manufacturer": "CENKER(岑科)",
+  "Manufacturer Part": "CKCSA252012-2.2uH/N",
+  "Supplier Footprint": "1008",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CKCSA252012-2.2uH%252FN/5726224.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "03a1eb3a2bb6401481fb91836724bbcd",
+  "Designator": "L?",
+  "Footprint": "34f7c422bcec42169c0c88210b872447",
+  "3D Model": "b402ba94693e449a938ff72b20e4948c",
+  "3D Model Title": "IND-SMD_L2.5-W2.0_SLW252012P2R2MST",
+  "3D Model Transform": "78.74,99.2124,0,90,0,0,0,0,0",
+  "Value": "2.2uH",
+  "Tolerance": "±30%",
+  "Current Rating": "1.9A",
+  "Current - Saturation(Isat)": "2.6A",
+  "DC Resistance(DCR)": "120mΩ",
+  "Type": "磁胶屏蔽电感",
+  "Ratings": "-",
+  "Name": "={Value}"
+ },
+ "description": "电感值:2.2uH;精度:±30%;额定电流:1.9A;饱和电流(Isat):2.6A;类型:磁胶屏蔽电感;"
+}

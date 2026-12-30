@@ -1,0 +1,30 @@
+{
+ "name": "CL10A106KO8NQNC",
+ "fpName": "",
+ "symUuid": "a11568cbf6474422839b6e1b3a6cad9b",
+ "fpUuid": "76d6c29a47804db487f8a92b2621751b",
+ "otherProperty": {
+  "LCSC Part Name": "10uF ±10% 16V",
+  "Supplier Part": "C962136",
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL10A106KO8NQNC",
+  "Supplier Footprint": "0603",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL10A106KO8NQNC/1043176.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "a11568cbf6474422839b6e1b3a6cad9b",
+  "Designator": "C?",
+  "Footprint": "76d6c29a47804db487f8a92b2621751b",
+  "3D Model": "ac125912035d415993ca9572d50418b1",
+  "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+  "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+  "Value": "10uF",
+  "Tolerance": "±10%",
+  "Voltage Rating": "16V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:10uF;精度:±10%;额定电压:16V;温度系数:X5R;"
+}

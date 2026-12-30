@@ -1,0 +1,26 @@
+{
+ "name": "ESP32-P4NRW32X",
+ "fpName": "",
+ "symUuid": "f281e17c4f5e4a25850f645f5f12102b",
+ "fpUuid": "7b6390ec700e411098cc97828282ffba",
+ "otherProperty": {
+  "LCSC Part Name": "ESP32-P4NRW32X",
+  "Supplier Part": "C54540373",
+  "Manufacturer": "ESPRESSIF(乐鑫)",
+  "Manufacturer Part": "ESP32-P4NRW32X",
+  "Supplier Footprint": "QFN-104(10x10)",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "f281e17c4f5e4a25850f645f5f12102b",
+  "Designator": "U?",
+  "Footprint": "7b6390ec700e411098cc97828282ffba",
+  "3D Model": "754e858a1a6d4da4ad54dc5f9780675c",
+  "3D Model Title": "QFN-104_L10.0-W10.0-P0.35-TL-EP7.5",
+  "3D Model Transform": "394.487,394.487,0,0,0,0,0,-0.002,0",
+  "Name": "={Manufacturer Part}"
+ },
+ "description": ""
+}

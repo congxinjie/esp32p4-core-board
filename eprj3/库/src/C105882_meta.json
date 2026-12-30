@@ -1,0 +1,30 @@
+{
+ "name": "CC0402KRX5R9BB104",
+ "fpName": "",
+ "symUuid": "f0e1bb4bb2f14249a1b051e8e4e18719",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "100nF ±10% 50V",
+  "Supplier Part": "C105882",
+  "Manufacturer": "YAGEO(国巨)",
+  "Manufacturer Part": "CC0402KRX5R9BB104",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX5R9BB104/107097.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "f0e1bb4bb2f14249a1b051e8e4e18719",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "100nF",
+  "Tolerance": "±10%",
+  "Voltage Rating": "50V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X5R;"
+}

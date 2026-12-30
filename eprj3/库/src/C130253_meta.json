@@ -1,0 +1,33 @@
+{
+ "name": "ABS07-32.768KHZ-T",
+ "fpName": "",
+ "symUuid": "8d5dad5e0bb04976bc2376bef5920783",
+ "fpUuid": "c4f2773ef165460bbd493d8becced21f",
+ "otherProperty": {
+  "LCSC Part Name": "32.768kHz ±20ppm 12.5pF",
+  "Supplier Part": "C130253",
+  "Manufacturer": "ABRACON",
+  "Manufacturer Part": "ABS07-32.768KHZ-T",
+  "Supplier Footprint": "SMD3215-2P",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/ABS07-32.768KHZ-T/141540.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "8d5dad5e0bb04976bc2376bef5920783",
+  "Designator": "X?",
+  "Footprint": "c4f2773ef165460bbd493d8becced21f",
+  "3D Model": "8fc48a4f9b8d4391a4331ccdd90d2df1",
+  "3D Model Title": "OSC-SMD_2P-L3.2-W1.5-H0.9",
+  "3D Model Transform": "125.984,59.055,0,0,0,0,0,0,0",
+  "Type": "贴片晶振",
+  "Value": "32.768kHz",
+  "Normal temperature Frequency Tolerance": "±20ppm",
+  "Load Capacitance": "12.5pF",
+  "Frequency Stability": "-",
+  "Equivalent Series Resistance(ESR)": "70kΩ",
+  "Operating Temperature": "-40℃~+85℃",
+  "Name": "={Value}"
+ },
+ "description": "晶振类型:贴片晶振;频率:32.768kHz;常温频差:±20ppm;负载电容:12.5pF;频率稳定度:-;"
+}

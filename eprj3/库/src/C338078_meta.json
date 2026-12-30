@@ -1,0 +1,30 @@
+{
+ "name": "C2012X5R1E226MT000E",
+ "fpName": "",
+ "symUuid": "e63b41f1158c4fe886c9c025304e6093",
+ "fpUuid": "ccb32feceadc4298b406326a506ce8e7",
+ "otherProperty": {
+  "LCSC Part Name": "22uF ±20% 25V",
+  "Supplier Part": "C338078",
+  "Manufacturer": "TDK",
+  "Manufacturer Part": "C2012X5R1E226MT000E",
+  "Supplier Footprint": "0805",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/C2012X5R1E226MT000E/315871.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "e63b41f1158c4fe886c9c025304e6093",
+  "Designator": "C?",
+  "Footprint": "ccb32feceadc4298b406326a506ce8e7",
+  "3D Model": "1ba041120af144c991958decab20d241",
+  "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+  "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+  "Value": "22uF",
+  "Tolerance": "±20%",
+  "Voltage Rating": "25V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;"
+}

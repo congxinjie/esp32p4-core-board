@@ -1,0 +1,31 @@
+{
+ "name": "3225 40M 12PF 10PPM",
+ "fpName": "",
+ "symUuid": "328979f1c75945c4b2fbeb06b37ee909",
+ "fpUuid": "7ad2c95bfc5a4739a91ef8a01dcb9dc1",
+ "otherProperty": {
+  "LCSC Part Name": "40MHz ±10ppm 12pF",
+  "Supplier Part": "C5380316",
+  "Manufacturer": "SOSET(索斯特)",
+  "Manufacturer Part": "3225 40M 12PF 10PPM",
+  "Supplier Footprint": "SMD3225-4P",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/3225%252040M%252012PF%252010PPM/6246801.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "328979f1c75945c4b2fbeb06b37ee909",
+  "Designator": "X?",
+  "Footprint": "7ad2c95bfc5a4739a91ef8a01dcb9dc1",
+  "3D Model": "ff2dfd5650294453a14147960efe1838",
+  "3D Model Title": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+  "3D Model Transform": "125.984,98.425,0,0,0,0,0,0,0",
+  "Value": "40MHz",
+  "Normal temperature Frequency Tolerance": "±10ppm",
+  "Load Capacitance": "12pF",
+  "Frequency Stability": "±30ppm",
+  "Operating Temperature": "-20℃~+70℃",
+  "Name": "={Value}"
+ },
+ "description": "频率:40MHz;常温频差:±10ppm;负载电容:12pF;频率稳定度:±30ppm;"
+}

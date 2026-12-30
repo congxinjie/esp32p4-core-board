@@ -1,0 +1,31 @@
+{
+ "name": "T520D477M006ATE025",
+ "fpName": "",
+ "symUuid": "5842be804bf94d389854b6397dca1947",
+ "fpUuid": "a4914081920e4166a0f00a89d7dff990",
+ "otherProperty": {
+  "LCSC Part Name": "470uF ±20% 6.3V",
+  "Supplier Part": "C156460",
+  "Manufacturer": "KEMET(基美)",
+  "Manufacturer Part": "T520D477M006ATE025",
+  "Supplier Footprint": "CASE-D-7343",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/T520D477M006ATE025/167805.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "5842be804bf94d389854b6397dca1947",
+  "Designator": "C?",
+  "Footprint": "a4914081920e4166a0f00a89d7dff990",
+  "3D Model": "3707aeb7c6124fd1ba335bbd8ce3cbd4",
+  "3D Model Title": "CASE-E_L7.3-W4.3-H4.1",
+  "3D Model Transform": "287.401,169.291,0,180,0,0,0,0,0",
+  "Value": "470uF",
+  "Tolerance": "±20%",
+  "Voltage Rating": "6.3V",
+  "Equivalent Series Resistance(ESR)": "25mΩ@100kHz",
+  "Operating Temperature": "-55℃~+105℃",
+  "Name": "={Value}"
+ },
+ "description": "容值:470uF;精度:±20%;额定电压:6.3V;等效串联电阻(ESR):25mΩ@100kHz;"
+}

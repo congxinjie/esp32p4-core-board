@@ -1,0 +1,26 @@
+{
+ "name": "AIR780E",
+ "fpName": "",
+ "symUuid": "b76b379ce9d040549628b8c85aab7592",
+ "fpUuid": "8b798af7deae49ea89f97f9591d668b9",
+ "otherProperty": {
+  "LCSC Part Name": "AIR780E",
+  "Supplier Part": "C5246451",
+  "Manufacturer": "",
+  "Manufacturer Part": "AIR780E",
+  "Supplier Footprint": "LGA-109",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "b76b379ce9d040549628b8c85aab7592",
+  "Designator": "U?",
+  "Footprint": "8b798af7deae49ea89f97f9591d668b9",
+  "3D Model": "60a91e7d274d4b149e710c2e3cbeee92",
+  "3D Model Title": "LGA-109_L17.7-W15.8-AIR780E",
+  "3D Model Transform": "622.046,696.84892,0,0,0,0,0,0.005,0",
+  "Name": "={Manufacturer Part}"
+ },
+ "description": ""
+}

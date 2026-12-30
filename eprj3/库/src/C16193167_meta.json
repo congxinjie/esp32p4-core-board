@@ -1,0 +1,30 @@
+{
+ "name": "CL05A105KA5NNNC",
+ "fpName": "",
+ "symUuid": "5d28a99d11dd41b68b81c7a025681615",
+ "fpUuid": "14a08379d3874582bdd84020bde81eba",
+ "otherProperty": {
+  "LCSC Part Name": "1uF ±10% 25V",
+  "Supplier Part": "C16193167",
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL05A105KA5NNNC",
+  "Supplier Footprint": "0402",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL05A105KA5NNNC/17318243.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "5d28a99d11dd41b68b81c7a025681615",
+  "Designator": "C?",
+  "Footprint": "14a08379d3874582bdd84020bde81eba",
+  "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+  "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+  "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+  "Value": "1uF",
+  "Tolerance": "±10%",
+  "Voltage Rating": "25V",
+  "Temperature Coefficient": "X5R",
+  "Name": "={Value}"
+ },
+ "description": "容值:1uF;精度:±10%;额定电压:25V;温度系数:X5R;"
+}

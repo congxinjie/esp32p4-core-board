@@ -1,0 +1,32 @@
+{
+ "name": "ES8311",
+ "fpName": "",
+ "symUuid": "8a06b04ec0fe40519de87afec200c550",
+ "fpUuid": "3cec98ac294d4065ba5bfc19541e228c",
+ "otherProperty": {
+  "LCSC Part Name": "低功耗单声道音频编解码器",
+  "Supplier Part": "C962342",
+  "Manufacturer": "Everest-semi(顺芯)",
+  "Manufacturer Part": "ES8311",
+  "Supplier Footprint": "QFN-20-EP(3x3)",
+  "JLCPCB Part Class": "Extended Part",
+  "Datasheet": "https://item.szlcsc.com/datasheet/ES8311/1044199.html",
+  "Supplier": "LCSC",
+  "Add into BOM": "yes",
+  "Convert to PCB": "yes",
+  "Symbol": "8a06b04ec0fe40519de87afec200c550",
+  "Designator": "U?",
+  "Footprint": "3cec98ac294d4065ba5bfc19541e228c",
+  "3D Model": "750470f20fab463683b47e76146138bb",
+  "3D Model Title": "WQFN-20_L3.0-W3.0-H0.8-P0.40-TL-EP1.7",
+  "3D Model Transform": "118.11,118.11,0,0,0,0,0.006,0.004,0",
+  "Type": "编解码器",
+  "Interface": "I2C；I2S",
+  "Sampling Rate": "8kHz~96kHz",
+  "Voltage - Supply": "1.8V~3.3V",
+  "Operating Temperature": "-40℃~+105℃",
+  "Features": "静音控制；主从时钟协商",
+  "Name": "={Manufacturer Part}"
+ },
+ "description": "类型:编解码器;接口类型:I2C；I2S;采样率:8kHz~96kHz;"
+}
