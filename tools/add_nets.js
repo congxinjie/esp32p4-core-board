@@ -30,7 +30,7 @@ for (const d of designators) {
     const net = (pinnets[d] || {})[String(pin.pinNumber)];
     if (!net) continue;
     const dir = pin.x < comp.x ? -1 : (pin.x > comp.x ? 1 : -1);
-    const res = await eda.sch_SourcePrimitiveWire.add({ ...ident, line: [[pin.x, pin.y], [pin.x + dir * 25, pin.y]], net });
+    const res = await eda.sch_SourcePrimitiveWire.add({ ...ident, line: [[pin.x, pin.y], [pin.x + dir * 10, pin.y]], net });
     if (res && res.ok) added++; else failed.push(d + '-' + pin.pinNumber + ':' + (res && res.error && res.error.code));
   }
 }

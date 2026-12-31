@@ -23,10 +23,30 @@ const ident = { projectId, schematicName: schName, pageName: 'P1' };
 
 // 收集全部引脚（位号 → [{pinNumber,x,y}]）
 const comps = {};
+const allPins = [];
 for (const d of designators) {
   const r = await eda.sch_SourcePrimitiveComponent.get({ ...ident, designator: d });
-  if (r && r.ok && r.value) comps[d] = { x: r.value.x, y: r.value.y, pins: r.value.pins || [] };
+  if (r && r.ok && r.value) {
+    comps[d] = { x: r.value.x, y: r.value.y, pins: r.value.pins || [] };
+    for (const p of (r.value.pins || [])) allPins.push({ x: p.x, y: p.y, ref: d, num: String(p.pinNumber) });
+  }
 }
+// 引线长度必须短于"同方向上最近的另一个引脚"，否则会踩到邻居（U12 引脚是 10mil 间距）
+const nearestGap = (pin, dir) => {
+  let best = Infinity;
+  for (const q of allPins) {
+    if (q.ref === pin.ref && q.num === pin.num) continue;
+    if (Math.abs(q.y - pin.y) > 0.6) continue;
+    const dx = (q.x - pin.x) * dir;
+    if (dx > 0.6 && dx < best) best = dx;
+  }
+  return best;
+};
+const stubLen = (pin, dir) => {
+  const gap = nearestGap(pin, dir);
+  for (const c of [20, 15, 10, 7.5, 5, 3.5, 2.5]) if (c < gap - 1) return c;
+  return 2.5;
+};
 
 const eq = (a, b) => Math.abs(a - b) < 0.51;
 async function wireEndpoints() {
@@ -54,7 +74,8 @@ async function pass(addMissing) {
       missing++;
       if (!addMissing) continue;
       const dir = pin.x < c.x ? -1 : (pin.x > c.x ? 1 : -1);
-      const res = await eda.sch_SourcePrimitiveWire.add({ ...ident, line: [[pin.x, pin.y], [pin.x + dir * 25, pin.y]], net });
+      const len = stubLen(pin, dir);
+      const res = await eda.sch_SourcePrimitiveWire.add({ ...ident, line: [[pin.x, pin.y], [pin.x + dir * len, pin.y]], net });
       if (res && res.ok) added++; else failed.push(d + '-' + pin.pinNumber + ':' + (res && res.error && res.error.code));
     }
   }

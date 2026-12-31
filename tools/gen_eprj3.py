@@ -179,6 +179,60 @@ def block_symbol(name, pins, uid):
     return {"uuid": uid, "head": L[0], "lines": L[1:], "partId": part, "bbox": [-15, -10, 15, 10]}
 
 
+
+
+def synth_footprint(kind, uid):
+    """给没有立创料号的件（测试点 / NC 焊盘）合成最小封装。
+    做法：**克隆一份真实立创封装文档**（保留 LAYER/ACTIVE_LAYER/CANVAS/META 等全部记录，
+    这样字段完整、schema 一定过），只把 PAD 记录换成我们要的（坐标单位 mil）。
+    kind = 'testpad' → 1 个 1.5mm 圆焊盘；'r0402' → 0402 双焊盘。"""
+    sample = None
+    for f in sorted(SRC.glob("*_fp.efp2")):
+        docs = split_docs([l for l in f.read_text(encoding="utf-8").split("\n") if l.strip()])
+        if docs and docs[0]["docType"] == "FOOTPRINT":
+            sample = docs[0]
+            break
+    if sample is None:
+        return None
+    lines = list(sample["lines"])
+    # 取一条真实 PAD 记录当模板
+    pad_tpl = None
+    for l in lines:
+        if '"type":"PAD"' in l:
+            pad_tpl = json.loads(l.split("||", 1)[1].rsplit("|", 1)[0])
+            break
+    keep = [l for l in lines if '"type":"PAD"' not in l]
+    if kind == "testpad":
+        pads = [("1", 0, 0, "ELLIPSE", 60, 60)]
+    else:
+        pads = [("1", -20, 0, "RECT", 24, 28), ("2", 20, 0, "RECT", 24, 28)]
+    out = []
+    # 去掉 PAD 自带的 ELE_PLACEHOLDER（dataType PAD），计数保持自洽
+    keep = [l for l in keep if not ('"ELE_PLACEHOLDER"' in l and '"PAD"' in l)]
+    for i, (num, cx, cy, shape, w, h) in enumerate(pads):
+        body = dict(pad_tpl or {})
+        body.update({"num": num, "centerX": cx, "centerY": cy, "defaultPad": {
+            "padType": shape, "width": w, "height": h, "radius": 0},
+            "topSolderExpansion": 2, "bottomSolderExpansion": 2,
+            "topPasteExpansion": 0, "bottomPasteExpansion": 0,
+            "netName": "", "layerId": 1, "hole": None,
+            "zIndex": 12, "locked": False})
+        out.append(rec("PAD", 500 + i, "sp%d" % (i + 1), body))
+    head = '{"type":"DOCHEAD","ticket":1070}||%s|' % ESC({
+        "docType": "FOOTPRINT", "client": "79230b7e7683d4b6", "uuid": uid,
+        "updateTime": 1798637600000, "version": "1798637600000", "editVersion": "4.1.148",
+        "user": {"uuid": uid}}, separators=(",", ":"))
+    # 换掉原 META 的 title
+    fixed = []
+    for l in keep:
+        if '"type":"META"' in l:
+            continue
+        fixed.append(l)
+    meta = rec("META", 1071, "META", {"title": "TESTPAD-1P" if kind == "testpad" else "LAND-0402",
+                                      "description": "", "tags": [], "source": ""})
+    return {"uuid": uid, "head": head, "lines": [meta] + fixed + out}
+
+
 # ------------------------------------------------------------------ 数据
 def read_csv(p):
     return list(csv.DictReader(open(p, encoding="utf-8-sig")))
@@ -279,33 +333,43 @@ def main():
                 pins_of[d].append(pin)
 
     # 器件 + 组件
-    devices, comps, fallback_symbols = [], [], []
+    devices, comps, fallback_symbols, synth_fps = [], [], [], []
     cur_x, cur_y, row_h = 0, 0, 0
     SHEET_W = 6000
+    skipped = []
     for i, b in enumerate(bom):
         d = b["Designator"].strip()
+        # A2：Mount=MECH 的外购件（天线尾线 ANT1/ANT2）不进原理图（它们没有焊盘，只留在 BOM 采购清单）
+        if (b.get("Mount") or "").strip().upper() == "MECH":
+            skipped.append(d)
+            continue
         code = codes.get(d)
         sym = symbol_of.get(code)
-        if sym is None:                                   # 无料号 → 方块符号兜底
+        fb_fp = None
+        if sym is None:                                   # 无料号 → 方块符号兜底 + 最小封装
             uid = h("%s:sym:" % board + d)
             fb = block_symbol("%s_%s" % (b["Part_Number"] or "PART", d),
                               sorted(pins_of.get(d, ["1"]), key=lambda x: (0, int(x)) if x.isdigit() else (1, x)), uid)
             fallback_symbols.append(fb)
             sym = fb
-            symbol_of_key = None
+            kind = "testpad" if d.startswith("TP") else "r0402"
+            fp_uid = h("synthfp:%s" % kind)
+            if fp_uid not in {f["uuid"] for f in synth_fps}:
+                synth_fps.append(synth_footprint(kind, fp_uid))
+            fb_fp = {"uuid": fp_uid}
         else:
             symbol_of_key = code
         bw = (sym["bbox"][2] - sym["bbox"][0]) or 60
         bh = (sym["bbox"][3] - sym["bbox"][1]) or 60
         if cur_x + bw + 400 > SHEET_W:
             cur_x, cur_y, row_h = 0, cur_y - row_h - 400, 0
-        x, y = cur_x + bw / 2 + 100, cur_y
+        x, y = round((cur_x + bw / 2 + 100) / 10) * 10, round(cur_y / 10) * 10
         cur_x += bw + 400
         row_h = max(row_h, bh)
 
         # --- DEVICE 文档（每器件一个）
         dev_uid = h("%s:dev:%s" % (board, d))
-        fp = lib_footprint(code) if code else None
+        fp = lib_footprint(code) if code else fb_fp
         attrs = {
             "Symbol": sym["uuid"],
             "Designator": d,
@@ -376,7 +440,7 @@ def main():
         out.append(s["head"]); out += s["lines"]
     for fb in fallback_symbols:
         out.append(fb["head"]); out += fb["lines"]
-    for f in fp_docs:
+    for f in fp_docs + synth_fps:
         out.append(f["head"]); out += f["lines"]
     if draw_dev:
         out.append(draw_dev["head"]); out += draw_dev["lines"]
@@ -389,8 +453,9 @@ def main():
 
     path = outdir / ("P1-%s.esch2" % board)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print("[%s] %d 器件 | 官方符号 %d 个 / 官方封装 %d 个 / 方块兜底 %d | 记录 %d 行 → %s"
-          % (board, len(bom), len(sym_docs), len(fp_docs), len(fallback_symbols), len(out), path.name))
+    print("[%s] %d 器件（MECH 跳过 %d 个: %s）| 官方符号 %d / 官方封装 %d / 方块兜底 %d | 记录 %d 行 → %s"
+          % (board, len(bom) - len(skipped), len(skipped), ",".join(skipped) or "无",
+             len(sym_docs), len(fp_docs), len(fallback_symbols), len(out), path.name))
     return 0
 
 
