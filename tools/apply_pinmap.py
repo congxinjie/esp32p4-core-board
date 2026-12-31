@@ -19,11 +19,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+_PIN_FIX = {"C53200251": {"7": "11"}}     # 立创符号/封装脚号不一致的已知案例
 SRC = ROOT / "eprj3" / "库" / "src"
 
 
 # ---------------------------------------------------------------- 库符号引脚
 def symbol_pins(code):
+    """库符号脚号集合；对已知库坑做与 gen_eprj3 一致的修正"""
     """从立创符号源文本里抽出全部引脚号：PIN 记录 + 其 parentId 下的 'Pin Number' ATTR"""
     p = SRC / ("%s_sym.esch2" % code)
     if not p.exists():
@@ -47,7 +49,9 @@ def symbol_pins(code):
             attr_rows.append(d)
     for d in attr_rows:
         if d.get("key") == "Pin Number" and d.get("parentId") in pin_ids:
-            pins.append(str(d.get("value")))
+            v = str(d.get("value"))
+            v = _PIN_FIX.get(code, {}).get(v, v)
+            pins.append(v)
     return pins
 
 

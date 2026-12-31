@@ -410,7 +410,9 @@ def main():
                     at.append(_json.loads(rest.rsplit("|", 1)[0]))
                 except Exception:
                     pass
-        return [str(a.get("value")) for a in at if a.get("key") == "Pin Number" and a.get("parentId") in ids]
+        _fix = {"C53200251": {"7": "11"}}.get(code, {})
+        return [_fix.get(str(a.get("value")), str(a.get("value")))
+                for a in at if a.get("key") == "Pin Number" and a.get("parentId") in ids]
 
     _cache, _missing = {}, []
     # COVER-PINS 必须用「映射后」网表（脚号已是库脚号）；没有映射后文件就退回原网表

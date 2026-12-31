@@ -114,6 +114,11 @@ def meta_line(title, doc_type=None):
     return rec("META", 1, "META", body)
 
 
+# 立创库里偶有「符号脚号 ≠ 封装焊盘号」的坑（本轮实测 C53200251 NANO-SIM：符号有脚 7，
+# 封装却有焊盘 11）。这里在嵌入前按封装号修正，避免客户端 DRC 报 error/PIN2PAD。
+LIB_PIN_FIX = {"C53200251": {"7": "11"}}
+
+
 def lib_symbol(code):
     p = SRC / ("%s_sym.esch2" % code)
     if not p.exists():
@@ -124,6 +129,16 @@ def lib_symbol(code):
         return None
     d = docs[0]
     body = [meta_line(lib_title(code), 2)] + prefix_ids(d["lines"], code[-4:] + "_")
+    fix = LIB_PIN_FIX.get(code)
+    if fix:
+        out = []
+        for l in body:
+            if '"Pin Number"' in l:
+                for old, new in fix.items():
+                    if ('"value":"%s"' % old) in l:
+                        l = l.replace('"value":"%s"' % old, '"value":"%s"' % new)
+            out.append(l)
+        body = out
     # 符号名 / partId
     part_id, bbox = None, [0, 0, 0, 0]
     for l in body:
