@@ -248,6 +248,92 @@ def synth_footprint(kind, uid):
     return {"uuid": uid, "head": head, "lines": [meta] + fixed + out}
 
 
+
+# ---------------------------------------------------------------- B1 功能分区布局
+# 主器件 → 功能块；无源件按"连通性多数"挂到所属块（免得手工逐个指）
+BLOCK_MAJOR = {
+    "核心板": {
+        "U1": "1 ESP32-P4 主控", "Y1": "1 ESP32-P4 主控", "Y2": "1 ESP32-P4 主控",
+        "SW1": "1 ESP32-P4 主控", "SW2": "1 ESP32-P4 主控",
+        "U4": "2 ESP32-C6 无线", "U3": "3 QSPI Flash", "U2": "4 3V3 电源", "L1": "4 3V3 电源",
+        "J1": "5 BTB 连接器 J1", "J2": "5 BTB 连接器 J2",
+    },
+    "底板": {
+        "U1": "1 4G Air780E", "J3": "1 4G Air780E", "J9": "1 4G Air780E", "J10": "1 4G Air780E",
+        "LED1": "1 4G Air780E", "LED2": "1 4G Air780E",
+        "U12": "2 充电 BQ25606", "BT1": "2 充电 BQ25606", "SW1": "2 充电 BQ25606",
+        "U5": "3 电源 TPS63020", "L1": "3 电源 TPS63020", "L2": "3 电源 TPS63020", "U9": "3 电源 TPS63020",
+        "U6": "4 键盘扫描 TCA8418", "U7": "5 音频 ES8311", "U8": "5 音频 ES8311",
+        "J5": "5 音频 ES8311", "J6": "5 音频 ES8311", "J7": "5 音频 ES8311",
+        "J8": "6 USB Type-C", "U10": "6 USB Type-C", "U11": "6 USB Type-C", "Q1": "6 USB Type-C", "Q2": "6 USB Type-C",
+        "U13": "7 MIPI 屏 ESD", "U14": "7 MIPI 屏 ESD", "U15": "7 MIPI 屏 ESD", "U16": "7 MIPI 屏 ESD", "J4": "7 MIPI 屏 ESD",
+        "J1": "8 BTB 连接器 J1", "J2": "8 BTB 连接器 J2",
+    },
+}
+
+
+def assign_blocks(board, designators, nets):
+    majors = BLOCK_MAJOR.get(board, {})
+    votes = collections.defaultdict(collections.Counter)
+    for _net, nodes in nets.items():
+        ds = [n.split("-")[0] for n in nodes]
+        for d in ds:
+            for other in ds:
+                if other != d and other in majors:
+                    votes[d][majors[other]] += 1
+    out = {}
+    for d in designators:
+        if d in majors:
+            out[d] = majors[d]
+        elif d.startswith("TP"):
+            out[d] = "9 测试点"
+        elif votes[d]:
+            out[d] = votes[d].most_common(1)[0][0]
+        else:
+            out[d] = "0 其他"
+    return out
+
+
+SHEET = {                        # 名称: (图幅, 宽 mil, 高 mil, 排版可用宽)
+    "核心板": ("A4", 11693, 8268, 10900),
+    "底板": ("A2", 23386, 16535, 21500),
+}
+
+
+def block_layout(board, items, geom, block_of, MARGIN=400, PITCH_X=300, PITCH_Y=300, SHEET_W=11000):
+    """items: [(designator, bw, bh)]；返回 {d: (x, y)}（y 向上为正，全部落在图框内）"""
+    blocks = collections.OrderedDict()
+    for d, bw, bh in items:
+        blocks.setdefault(block_of[d], []).append((d, bw, bh))
+    pos, titles = {}, []
+    bx, by, row_h = MARGIN, MARGIN, 0                # y 向下为正，最后统一翻成 y-up
+    max_y = 0
+    for name in sorted(blocks):
+        group = blocks[name]
+        mw = max(g[1] for g in group) + PITCH_X
+        mh = max(g[2] for g in group) + PITCH_Y
+        cols = max(1, int((SHEET_W - 2 * MARGIN) // mw))
+        cols = min(cols, max(1, int(len(group) ** 0.5 + 0.999)))   # 尽量方一点
+        cols = min(cols, 5)
+        gw = cols * mw
+        gh = ((len(group) + cols - 1) // cols) * mh + 500
+        if bx + gw > SHEET_W - MARGIN:                        # 换行
+            bx, by, row_h = MARGIN, by + row_h + 700, 0
+        titles.append((name, bx, by))
+        for i, (d, bw, bh) in enumerate(group):
+            cx = bx + (i % cols) * mw + mw / 2
+            cy = by + 700 + (i // cols) * mh
+            pos[d] = (cx, cy)
+            max_y = max(max_y, cy)
+        bx += gw + 700
+        row_h = max(row_h, gh)
+    H = max_y + MARGIN + 400
+    for d in pos:                                          # 翻成 y 向上、全部为正
+        x, cy = pos[d]
+        pos[d] = (round(x / 10) * 10, round((H - cy) / 10) * 10)
+    titles = [(n, round(x / 10) * 10, round((H - y) / 10) * 10) for n, x, y in titles]
+    return pos, titles
+
 # ------------------------------------------------------------------ 数据
 def read_csv(p):
     return list(csv.DictReader(open(p, encoding="utf-8-sig")))
@@ -349,9 +435,21 @@ def main():
 
     # 器件 + 组件
     devices, comps, fallback_symbols, synth_fps = [], [], [], []
-    cur_x, cur_y, row_h = 0, 0, 0
-    SHEET_W = 6000
     skipped = []
+    # B1：先按符号尺寸算功能分区坐标（见 block_layout），再一次性落记录
+    geom_items = []
+    for b in bom:
+        d0 = b["Designator"].strip()
+        if (b.get("Mount") or "").strip().upper() == "MECH":
+            continue
+        c0 = codes.get(d0)
+        s0 = symbol_of.get(c0)
+        bw0 = ((s0["bbox"][2] - s0["bbox"][0]) if s0 else 60) or 60
+        bh0 = ((s0["bbox"][3] - s0["bbox"][1]) if s0 else 60) or 60
+        geom_items.append((d0, bw0, bh0))
+    block_of = assign_blocks(board, [g[0] for g in geom_items], nets)
+    pos_of, block_titles = block_layout(board, geom_items, {g[0]: (g[1], g[2]) for g in geom_items},
+                                        block_of, SHEET_W=SHEET.get(board, ("A4", 0, 0, 10900))[3])
     for i, b in enumerate(bom):
         d = b["Designator"].strip()
         # A2：Mount=MECH 的外购件（天线尾线 ANT1/ANT2）不进原理图（它们没有焊盘，只留在 BOM 采购清单）
@@ -376,11 +474,7 @@ def main():
             symbol_of_key = code
         bw = (sym["bbox"][2] - sym["bbox"][0]) or 60
         bh = (sym["bbox"][3] - sym["bbox"][1]) or 60
-        if cur_x + bw + 400 > SHEET_W:
-            cur_x, cur_y, row_h = 0, cur_y - row_h - 400, 0
-        x, y = round((cur_x + bw / 2 + 100) / 10) * 10, round(cur_y / 10) * 10
-        cur_x += bw + 400
-        row_h = max(row_h, bh)
+        x, y = pos_of[d]                    # B1 功能分区坐标（block_layout 算好的）
 
         # --- DEVICE 文档（每器件一个）
         dev_uid = h("%s:dev:%s" % (board, d))
@@ -449,6 +543,14 @@ def main():
         comps.append(cattr("Convert to PCB", "yes", z)); z += 1
 
     # ------------------------------------------------------------------ 组装
+    # B1：功能块标题（页面级 TEXT，只作阅读辅助，不参与电气）
+    title_recs = []
+    for ti, (name, tx, ty) in enumerate(block_titles):
+        title_recs.append(rec("TEXT", 7000 + ti, h("%s:title:%s" % (board, name)), {
+            "x": tx, "y": ty + 380, "rotation": 0, "color": None, "fontFamily": None,
+            "fontSize": 12, "fontWeight": True, "italic": False, "underline": False,
+            "align": "LEFT_BOTTOM", "value": name, "fillColor": None, "zIndex": 900 + ti,
+            "strikeout": False, "underline": False, "groupId": "", "locked": False}))
     out = []
     out.append(draw_sym["head"]); out += draw_sym["lines"]
     for s in sym_docs:
@@ -463,8 +565,15 @@ def main():
         out.append(dev[0]); out.append(dev[1])
     for bl in blobs:
         out.append(bl["head"]); out += bl["lines"]
+    _sz, _w, _hh, _ = SHEET.get(board, ("A4", 11693, 8268, 10900))
+    def _set_attr(l, key, val):
+        if ('"key":"%s"' % key) in l and '"value":null' in l:
+            return l.replace('"value":null', '"value":%s' % json.dumps(val), 1)
+        return l
+    keep = [_set_attr(_set_attr(_set_attr(l, "Size", _sz), "Width", str(_w)), "Height", str(_hh)) for l in keep]
     out.append(page["head"]); out += keep
     out += comps
+    out += title_recs          # 必须落在页面文档内（放在 page head 之前会被算进上一份文档）
 
     path = outdir / ("P1-%s.esch2" % board)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
